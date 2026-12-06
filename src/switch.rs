@@ -1,7 +1,7 @@
 //! `Switch`.
 //!
 //! Sizes, opacities and timing are MUI's (`Switch/Switch.js` and
-//! `internal/SwitchBase.js`); TradingAgent does not restyle the switch. A
+//! `internal/SwitchBase.js`); the crate does not restyle the switch. A
 //! track with a round thumb that slides along it; around the thumb a round
 //! area that tints under the pointer and carries the ripple.
 //!

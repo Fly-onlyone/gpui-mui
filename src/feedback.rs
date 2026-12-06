@@ -3,7 +3,7 @@
 //!
 //! Sizes are MUI's (`Alert/Alert.js`, `Chip/Chip.js`,
 //! `LinearProgress/LinearProgress.js`, `Tooltip/Tooltip.js`); colors and
-//! corners are TradingAgent's (`components.ts`).
+//! corners are this crate's own.
 
 use std::time::Duration;
 
@@ -149,8 +149,8 @@ const CHIP_RADIUS_INSET: f32 = 2.0;
 /// `MuiChip`, `filled`: the color at 15% behind the label.
 const CHIP_FILL: f32 = 0.15;
 
-/// A small label in a rounded box, at MUI's small size. Outlined, as most of
-/// TradingAgent's are, unless `filled`.
+/// A small label in a rounded box, at MUI's small size. Outlined unless
+/// `filled`.
 pub fn chip(label: impl Into<SharedString>, tone: Tone, filled: bool, cx: &App) -> Div {
     let (height, padding) = CHIP_SMALL;
     let theme = cx.theme();

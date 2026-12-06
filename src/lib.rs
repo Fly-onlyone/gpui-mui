@@ -2,7 +2,7 @@
 //!
 //! GPUI is native, so Material UI itself cannot be used. Each component
 //! here follows the anatomy, sizes and behaviour of its namesake in Material
-//! UI 9.6.0, with the changes the TradingAgent theme makes to it, and the
+//! UI 9.6.0, with a few changes of this crate's own, and the
 //! springs are Motion 15.0.1's kind. Colors come from the active gpui-kit
 //! theme.
 //!

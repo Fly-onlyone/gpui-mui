@@ -1,11 +1,11 @@
 //! `Paper`, `Card` and `Divider`: what content sits on, and `Typography`,
 //! how it is set.
 //!
-//! The card is TradingAgent's (`components.ts`, `MuiCard`): tinted glass with
+//! The card is this crate's own: tinted glass with
 //! a thin primary border, corners four pixels rounder than a button's, a
-//! soft shadow and a line of accent color along its top edge. TradingAgent
-//! blurs what is behind a card; GPUI cannot, so the card is kept dense
-//! enough to read on whatever is behind it.
+//! soft shadow and a line of accent color along its top edge. GPUI cannot
+//! blur what is behind a card, so the card is kept dense enough to read on
+//! whatever is behind it.
 
 use gpui_kit::component::{ActiveTheme as _, v_flex};
 use gpui_kit::{
@@ -60,8 +60,7 @@ pub fn card(cx: &App) -> Div {
         .border_color((Host::of(cx).border)(cx))
         .bg(card_fill(cx))
         .shadow(card_shadow())
-        // The primary tint lies over the fill, as in TradingAgent's
-        // `linear-gradient(cardTint, cardTint), …`.
+        // The primary tint lies over the fill.
         .child(
             div()
                 .absolute()

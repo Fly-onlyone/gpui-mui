@@ -1,9 +1,9 @@
 //! `Tabs` and `Tab`.
 //!
-//! Sizes are TradingAgent's (`components.ts`, `MuiTab`): 44 px high, 8 px of
+//! Sizes are this crate's own: 44 px high, 8 px of
 //! padding each side, 4 px between tabs, and under the selected tab a bar
-//! three pixels thick and 60% of the tab wide. TradingAgent scales that bar
-//! in from its middle. GPUI cannot scale an element, so the bar slides from
+//! three pixels thick and 60% of the tab wide. GPUI cannot scale an element,
+//! so the bar does not grow from its middle; it slides from
 //! the old tab to the new one on a spring instead, as the indicator of MUI
 //! itself slides (`Tabs/Tabs.js`). The selected tab is also tinted and
 //! semibold, and a tab under the pointer is tinted and its label brightens,

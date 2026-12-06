@@ -2,10 +2,9 @@
 //!
 //! Sizes and paddings are MUI's (`Button/Button.js`, `IconButton/IconButton.js`).
 //! The look of the contained button, the two pixel outline and the focus ring
-//! are TradingAgent's (`components.ts`, `MuiButton`): a filled button rises
-//! one pixel and glows on hover, and settles when pressed. TradingAgent also
-//! shrinks it to 97% on press, which GPUI cannot do; a pressed button fills
-//! up or darkens and sinks a pixel instead, with its ripple. How strongly
+//! are this crate's own: a filled button rises one pixel and glows on hover,
+//! and settles when pressed. GPUI cannot shrink it to 97% on press; a pressed
+//! button fills up or darkens and sinks a pixel instead, with its ripple. How strongly
 //! each state shows is in `interaction`. An icon button's icon grows and
 //! brightens under the pointer, and a button that is switched on, such as
 //! the button of a pane that is open, is filled.
@@ -33,11 +32,11 @@ use crate::scale::px;
 const MIN_WIDTH: f32 = 64.0;
 /// `Button.js`, `ButtonStartIcon`: space between the icon and the label.
 const ICON_GAP: f32 = 8.0;
-/// TradingAgent, `outlined`: `borderWidth: 2`.
+/// The width of the outline of an outlined button.
 const OUTLINE: f32 = 2.0;
-/// TradingAgent: how far a filled button rises on hover.
+/// How far a filled button rises on hover.
 const LIFT: f32 = 1.0;
-/// TradingAgent: `transition: … 0.2s ease`, and `0.1s` once pressed.
+/// How long a state takes to show: 0.2 s, and 0.1 s once pressed.
 const HOVER_TIME: Duration = Duration::from_millis(200);
 const PRESS_TIME: Duration = Duration::from_millis(100);
 
@@ -156,8 +155,7 @@ impl Tone {
 }
 
 /// The shadow of a filled button, `hover` of the way to its hovered state
-/// and `press` of the way to its pressed one. TradingAgent, `MuiButton`,
-/// `contained`.
+/// and `press` of the way to its pressed one.
 fn glow(tint: Hsla, hover: f32, press: f32) -> Vec<BoxShadow> {
     let mix = |rest: f32, hovered: f32, pressed: f32| {
         let lifted = rest + (hovered - rest) * hover;

@@ -2,7 +2,7 @@
 //! for it.
 //!
 //! Anatomy and behaviour are MUI's (`Menu/Menu.js`, `Popover/Popover.js`,
-//! `MenuList/MenuList.js`, `MenuItem/MenuItem.js`); TradingAgent changes none
+//! `MenuList/MenuList.js`, `MenuItem/MenuItem.js`); the crate changes none
 //! of it. The surface is a `Paper` at elevation 8 that hangs under its
 //! anchor and stays inside the window. A click outside it, or Escape, closes
 //! it. The arrow keys, Home and End move a highlight that wraps at the ends,

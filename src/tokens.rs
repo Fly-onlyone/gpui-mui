@@ -1,11 +1,10 @@
 //! The numbers behind the components.
 //!
-//! Each one is copied from Material UI 9.6.0 or from the TradingAgent theme
-//! that restyles it, and names the file it came from. Where the two differ,
-//! the TradingAgent value is used. Sizes are in pixels at MUI's 16 px root.
+//! Each one is copied from Material UI 9.6.0 and names the file it came from.
+//! Where the crate departs from Material UI, the crate's own value is used.
+//! Sizes are in pixels at MUI's 16 px root.
 //!
-//! MUI paths are relative to `@mui/material`; TradingAgent paths to its
-//! `frontend/src/theme`.
+//! MUI paths are relative to `@mui/material`.
 
 use std::time::Duration;
 
@@ -170,8 +169,8 @@ fn black(opacity: f32) -> Hsla {
     hsla(0.0, 0.0, 0.0, opacity)
 }
 
-/// A text style. `typography.ts` (TradingAgent), which overrides
-/// `styles/createTypography.js`.
+/// A text style, as in `styles/createTypography.js` with this crate's own
+/// changes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Variant {
     H1,
@@ -238,7 +237,7 @@ impl Variant {
             Self::Subtitle2 => spec(14.0, FontWeight::MEDIUM, 1.57),
             Self::Body1 => spec(16.0, FontWeight::NORMAL, 1.5),
             Self::Body2 => spec(14.0, FontWeight::NORMAL, 1.57),
-            // TradingAgent turns off MUI's capitals and raises the weight.
+            // No capitals, unlike MUI, and a higher weight.
             Self::Button => spec(14.0, FontWeight::SEMIBOLD, 1.75),
             Self::Caption => spec(12.0, FontWeight::NORMAL, 1.66),
             Self::Overline => TextSpec {

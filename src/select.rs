@@ -3,8 +3,8 @@
 //! The closed control: the outline of a text field around the choice in
 //! effect, with an arrow at its end (`Select/SelectInput.js`,
 //! `NativeSelect/NativeSelectInput.js`, `OutlinedInput/OutlinedInput.js`).
-//! The outline's colors are those of [`super::text_field`], which are
-//! TradingAgent's, so the two controls match side by side.
+//! The outline's colors are those of [`super::text_field`], so the two
+//! controls match side by side.
 //!
 //! A click, Enter or Space asks for the list of choices, which is a
 //! [`Menu`] that hangs under the control, as wide as it; [`menu`] builds one.

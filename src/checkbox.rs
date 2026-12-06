@@ -1,7 +1,7 @@
 //! `Checkbox`, at MUI's small size.
 //!
 //! Sizes and colors are MUI's (`Checkbox/Checkbox.js`,
-//! `internal/SwitchBase.js`, `SvgIcon/SvgIcon.js`); TradingAgent does not
+//! `internal/SwitchBase.js`, `SvgIcon/SvgIcon.js`); the crate does not
 //! restyle the checkbox. A round area around one of three icons: a blank
 //! box, a checked box, and the box of a selection that is partly made. The
 //! area tints under the pointer and carries the ripple.

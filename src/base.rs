@@ -291,8 +291,8 @@ pub fn secondary(element: Stateful<Div>, on_secondary: Option<OnSecondary>) -> S
         })
 }
 
-/// The ring a control shows while it has keyboard focus. TradingAgent's
-/// `focusRing`: `0 0 0 2px rgba(primary, 0.4)`.
+/// The ring a control shows while it has keyboard focus:
+/// `0 0 0 2px rgba(primary, 0.4)`.
 pub fn focus_ring(primary: Hsla) -> BoxShadow {
     BoxShadow {
         color: primary.opacity(0.4),

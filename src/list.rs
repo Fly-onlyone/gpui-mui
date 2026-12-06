@@ -3,9 +3,8 @@
 //!
 //! Row anatomy is MUI's `ListItemButton` in a dense list
 //! (`ListItemButton/ListItemButton.js`, `ListSubheader/ListSubheader.js`).
-//! How a row answers the pointer follows TradingAgent's navigation
-//! (`components/layout/Sidebar.tsx`), at the strengths in `interaction`: it
-//! shifts to the right, its icon grows and takes the primary color, and the
+//! How a row answers the pointer is this crate's own, at the strengths
+//! in `interaction`: it shifts to the right, its icon grows and takes the primary color, and the
 //! selected row carries a glowing bar on its left edge, which grows and
 //! slides in. The bar is in the theme's tertiary color, so that it stands
 //! out from the row's primary fill; the selected label takes an accent. A
@@ -68,8 +67,8 @@ fn fill(primary: Hsla, selected: bool, hovered: bool, look: &Interaction) -> Hsl
     })
 }
 
-/// `Sidebar.tsx`: the glow of the selected row's bar, in the bar's color,
-/// at `strength` times TradingAgent's.
+/// The glow of the selected row's bar, in the bar's color, at `strength`
+/// times the base glow.
 fn bar_glow(color: Hsla, strength: f32) -> Vec<BoxShadow> {
     [(16.0, 0.7), (6.0, 0.5), (30.0, 0.2)]
         .into_iter()

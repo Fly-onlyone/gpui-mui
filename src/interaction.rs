@@ -1,16 +1,14 @@
 //! How strongly a control answers the pointer: one set of numbers for hover,
 //! press and selection, read by every control in `mui`.
 //!
-//! MUI's own strengths (`styles/createPalette.js`, the `action` object) and
-//! TradingAgent's sidebar (`components/layout/Sidebar.tsx`) were too faint
-//! on the host's glass, so the values in [`DARK`] are stronger. They were
+//! MUI's own strengths (`styles/createPalette.js`, the `action` object) were
+//! too faint on the host's glass, so the values in [`DARK`] are stronger. They were
 //! chosen by eye on 2026-11-25, in a temporary editor beside the running app.
 //!
 //! [`DARK`] holds the values for a dark theme. A light theme takes them
 //! through [`Interaction::for_mode`]: the state fills at half strength, as
 //! MUI's light `action` table is half of its dark one, and every lift turned
-//! into a darkening. Rows keep their fills in both modes, as TradingAgent's
-//! sidebar does.
+//! into a darkening. Rows keep their fills in both modes.
 
 use gpui_kit::component::{ActiveTheme as _, Theme};
 use gpui_kit::{App, Hsla};
@@ -76,7 +74,7 @@ pub struct Interaction {
     pub label_lift: f32,
 
     /// The bar of a selected row: its width, the strength of its glow
-    /// against TradingAgent's, and the spring it grows and slides in on.
+    /// as a multiple of the list's base glow, and the spring it grows and slides in on.
     pub bar_width: f32,
     pub bar_glow: f32,
     pub bar_spring: Spring,

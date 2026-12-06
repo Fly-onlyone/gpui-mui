@@ -5,8 +5,8 @@ Material UI's components and Motion's springs, drawn natively with
 
 This is an **unofficial** port. It is not affiliated with, endorsed by or
 sponsored by Material UI (MUI) or Motion. Each component follows the anatomy,
-sizes and behaviour of its Material UI namesake, with the changes the
-TradingAgent theme makes to it; every number copied from upstream names its
+sizes and behaviour of its Material UI namesake, with a few changes of
+this crate's own; every number copied from upstream names its
 source file in a comment. It currently follows **Material UI 9.6.0** and
 **Motion 15.0.1**. `NOTICE` holds both projects' licenses.
 
@@ -50,7 +50,7 @@ order: the setting could end on one choice and the control on another.
 Things Material UI 9.6.0 and Motion 15.0.1 ship that this crate leaves out:
 
 - **The focus ring** (`theme.focusVisible`): off by default upstream. The
-  controls keep TradingAgent's ring (`base::focus_ring`).
+  controls draw their own ring (`base::focus_ring`).
 - **`colorSpace`**: off by default upstream; colors come from the gpui-kit
   theme, not from a CSS color space.
 - **Density scaling**: off by default upstream; sizes are the ones MUI has

@@ -7,8 +7,7 @@
 //! (`OutlinedInput/OutlinedInput.js`,
 //! `InputAdornment/InputAdornment.js`, `FormHelperText/FormHelperText.js`).
 //! The outline's colors at rest and under the pointer, and the fill of a
-//! disabled field, are TradingAgent's (`components.ts`, `MuiTextField` and
-//! `MuiInputBase`).
+//! disabled field, are this crate's own.
 //!
 //! A field that hides what is typed is the same field over an input that is
 //! masked (`InputState::masked`).
