@@ -10,7 +10,8 @@ TradingAgent theme makes to it; every number copied from upstream names its
 source file in a comment. It currently follows **Material UI 9.6.0** and
 **Motion 15.0.1**. `NOTICE` holds both projects' licenses.
 
-It was written for the CodeWiki desktop app and lives in its repository.
+It was written for the [CodeWiki](https://github.com/Fly-onlyone/CodeWiki)
+desktop app, which uses it.
 
 ## What is in it
 
@@ -76,17 +77,20 @@ Things Material UI 9.6.0 and Motion 15.0.1 ship that this crate leaves out:
 
 ## Using it
 
-The crate is not on crates.io yet. Add it as a git dependency:
+```toml
+[dependencies]
+gpui-mui = "0.1"
+```
+
+Or straight from this repository, at a tag:
 
 ```toml
 [dependencies]
-gpui-mui = { git = "https://github.com/Fly-onlyone/CodeWiki", tag = "gpui-mui-0.1.0" }
+gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.1.0" }
 ```
 
-The repository may be private: cargo then needs git credentials for it
-(`net.git-fetch-with-cli = true` in `.cargo/config.toml` lets cargo use the
-git client's). A project that runs `cargo deny` must allow this git source in
-`deny.toml` (`[sources] allow-git`).
+A project that runs `cargo deny` must allow a git source in `deny.toml`
+(`[sources] allow-git`).
 
 The crate depends on gpui-kit `0.9.1` or any later 0.9.x. It is built and tested
 against 0.9.1; a consumer who meets a break with a later 0.9.x should pin

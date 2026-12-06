@@ -5,13 +5,12 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
+repository = "https://github.com/Fly-onlyone/gpui-mui"
 readme = "README.md"
 keywords = ["gpui", "material-ui", "ui", "components", "animation"]
 categories = ["gui"]
 # Only these go into the package: nothing else in the repository is the crate.
 include = ["/src/**", "/icons/**", "/README.md", "/NOTICE", "/LICENSE"]
-# Used as a git dependency until it is on crates.io.
-publish = false
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }
