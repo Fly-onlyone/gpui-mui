@@ -9,7 +9,7 @@ readme = "README.md"
 keywords = ["gpui", "material-ui", "ui", "components", "animation"]
 categories = ["gui"]
 # Only these go into the package: nothing else in the repository is the crate.
-include = ["src/**", "icons/**", "README.md", "NOTICE", "LICENSE"]
+include = ["/src/**", "/icons/**", "/README.md", "/NOTICE", "/LICENSE"]
 # Used as a git dependency until it is on crates.io.
 publish = false
 
