@@ -1,0 +1,227 @@
+[
+  {
+    "id": "mod:gpui_mui::autocomplete",
+    "path": "01-Core/gpui-mui/Autocomplete Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::base",
+    "path": "01-Core/gpui-mui/Base Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "ops:build",
+    "path": "05-Operations/Build and Test.md",
+    "kind": "operations"
+  },
+  {
+    "id": "type:gpui_mui::button::Button",
+    "path": "01-Core/gpui-mui/Button.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::button",
+    "path": "01-Core/gpui-mui/Button Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::checkbox",
+    "path": "01-Core/gpui-mui/Checkbox Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::contrast",
+    "path": "01-Core/gpui-mui/Contrast Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::tokens::curve",
+    "path": "01-Core/gpui-mui/tokens/Curve Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::tokens::duration",
+    "path": "01-Core/gpui-mui/tokens/Duration Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::motion::Enter",
+    "path": "01-Core/gpui-mui/Enter.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::feedback",
+    "path": "01-Core/gpui-mui/Feedback Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::icons::Glyph",
+    "path": "01-Core/gpui-mui/Glyph.md",
+    "kind": "concept"
+  },
+  {
+    "id": "crate:gpui_mui",
+    "path": "01-Core/gpui-mui/gpui-mui.md",
+    "kind": "concept"
+  },
+  {
+    "id": "integration:gpui_kit",
+    "path": "03-Integrations/gpui_kit.md",
+    "kind": "integration"
+  },
+  {
+    "id": "type:gpui_mui::host::Host",
+    "path": "01-Core/gpui-mui/Host.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::host",
+    "path": "01-Core/gpui-mui/Host Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::button::IconButton",
+    "path": "01-Core/gpui-mui/IconButton.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::icons",
+    "path": "01-Core/gpui-mui/Icons Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::interaction",
+    "path": "01-Core/gpui-mui/Interaction Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::list",
+    "path": "01-Core/gpui-mui/List Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::list::ListItemButton",
+    "path": "01-Core/gpui-mui/ListItemButton.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::menu::Menu",
+    "path": "01-Core/gpui-mui/Menu.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::menu",
+    "path": "01-Core/gpui-mui/Menu Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::menu::MenuItem",
+    "path": "01-Core/gpui-mui/MenuItem.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::motion",
+    "path": "01-Core/gpui-mui/Motion Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::motion_scale",
+    "path": "01-Core/gpui-mui/Motion Scale Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::ripple",
+    "path": "01-Core/gpui-mui/Ripple Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::scale",
+    "path": "01-Core/gpui-mui/Scale Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::select::Select",
+    "path": "01-Core/gpui-mui/Select.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::select",
+    "path": "01-Core/gpui-mui/Select Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::snackbar",
+    "path": "01-Core/gpui-mui/Snackbar Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::motion::Spring",
+    "path": "01-Core/gpui-mui/Spring.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::surfaces",
+    "path": "01-Core/gpui-mui/Surfaces Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::switch",
+    "path": "01-Core/gpui-mui/Switch Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::tabs",
+    "path": "01-Core/gpui-mui/Tabs Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::text_field",
+    "path": "01-Core/gpui-mui/Text Field Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "mod:gpui_mui::tokens",
+    "path": "01-Core/gpui-mui/Tokens Module.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::select::Typeahead",
+    "path": "01-Core/gpui-mui/Typeahead.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::ripple::Wave",
+    "path": "01-Core/gpui-mui/Wave.md",
+    "kind": "concept"
+  },
+  {
+    "id": "index:01-Core",
+    "path": "01-Core/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "index:01-Core/gpui-mui",
+    "path": "01-Core/gpui-mui/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "index:01-Core/gpui-mui/tokens",
+    "path": "01-Core/gpui-mui/tokens/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "index:03-Integrations",
+    "path": "03-Integrations/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "index:05-Operations",
+    "path": "05-Operations/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "home",
+    "path": "_HOME.md",
+    "kind": "home"
+  }
+]

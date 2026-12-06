@@ -1,0 +1,43 @@
+---
+tags: [core, gpui-mui, module]
+---
+
+# Icons Module
+
+> The icons the components draw, and the asset source that serves them.
+
+## What it does
+
+This module holds the icons the components draw and the asset source that serves them. Each icon is a Material Icon, an SVG file built from the path data of `@mui/icons-material`, embedded in the binary. A host can name its own icons with `Glyph::new` as well, see [[Glyph]].
+
+## Source
+
+- `src/icons.rs` — module `gpui_mui::icons`
+
+## How it works
+
+The `icons!` macro takes a constant name and a file name. For each one it makes a `Glyph` with the path `gpui-mui/icons/<file>.svg` and adds the file's bytes to a private list through `include_bytes!`. The crate has icons for close, the four alert tones, the select arrow and the three checkbox states.
+
+`Assets` implements GPUI's `AssetSource`. `load` looks the path up in the embedded list and otherwise passes it to gpui-kit's own assets, because the kit's components need their icons too. `list` returns the crate's icons that match the path, merged with the kit's, without duplicates.
+
+## Items
+
+- [[Glyph]] — an icon: the path its SVG is served under.
+- `const FOLDER_PATH: &str` — where this crate's icons are served.
+- `icons` — declare the crate's icons: embed each file, and name it as a constant.
+- `pub struct Assets` — the crate's asset source: its own icons, then gpui-kit's defaults, which the kit's components need. A host with icons of its own serves them first and hands every other path to this one.
+
+## Used by
+
+- [[Motion Scale Module]] — from `get`
+
+## Gotchas
+
+- The host must register `Assets` as its asset source, or serve its own icons first and hand every other path on to `Assets`. Otherwise the crate's icons do not load.
+- Loading an unknown path under `gpui-mui/icons/` is an error, not an empty result.
+- Icons are filled shapes on a 24 unit grid. A test checks this for every embedded file, so a new file must follow the same form.
+
+## See also
+
+- [[_index]]
+- [[gpui-mui]]

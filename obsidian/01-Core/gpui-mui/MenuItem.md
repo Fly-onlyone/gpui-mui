@@ -1,0 +1,50 @@
+---
+tags: [core, gpui-mui]
+---
+
+# MenuItem
+
+> One choice.
+
+## What it does
+
+`MenuItem` describes one choice in a [[Menu]]: a label, and optionally an icon, a tint for the icon, a marker that it is the choice in effect, and an element at the far end of the row. It holds data only. The menu turns it into a row when it renders.
+
+## Source
+
+- `src/menu.rs` — definition of `MenuItem`
+
+## How it works
+
+A host builds items with `MenuItem::new(label)` and the chaining setters, groups them in a `MenuSection`, and hands the sections to the menu. During render, the menu converts each item into a [[ListItemButton]], passing on the icon, tint, selected flag and trailing element. The menu adds the click handler and the highlighted look itself.
+
+## Items
+
+Declared as `pub struct MenuItem`.
+
+Members:
+
+- `pub fn new(label: impl Into<SharedString>) -> Self` — public method, returns `Self`.
+- `pub fn icon(mut self, icon: Glyph) -> Self` — public method, returns `Self`.
+- `pub fn tint(mut self, tint: Option<Hsla>) -> Self` — the color of the icon; see `ListItemButton::tint`.
+- `pub fn selected(mut self, selected: bool) -> Self` — mark the row as the choice in effect.
+- `pub fn trailing(mut self, trailing: impl IntoElement) -> Self` — something at the far end of the row.
+
+## Depends on
+
+- [[Glyph]] — uses `Glyph`
+
+## Used by
+
+- [[Menu Module]] — from `MenuSection`, `items`
+- [[Menu]] — from `render`
+
+## Gotchas
+
+- `selected` marks the choice in effect and gives the row the selected look. It is not the keyboard highlight, which the menu keeps separately.
+- An item has no click handler of its own. The menu reports a choice by the item's place, counted through all sections.
+
+## See also
+
+- [[_index]]
+- [[Menu Module]]
