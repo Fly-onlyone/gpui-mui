@@ -1,7 +1,9 @@
-# gpui-mui
+# GPUI MUI
 
 Material UI's components and Motion's springs, drawn natively with
-[GPUI](https://www.gpui.rs/) through [gpui-kit](https://crates.io/crates/gpui-kit).
+[GPUI](https://www.gpui.rs/) through [GPUI Kit](https://crates.io/crates/gpui-kit).
+The springs, entrances and stagger come from
+[GPUI Kinetic](https://crates.io/crates/gpui-kinetic).
 
 This is an **unofficial** port. It is not affiliated with, endorsed by or
 sponsored by Material UI (MUI) or Motion. Each component follows the anatomy,
@@ -18,7 +20,9 @@ desktop app, which uses it.
 - Controls: buttons and icon buttons, checkbox, switch, tabs, text field,
   select, menu, list rows and folders, autocomplete list, alerts, chips,
   progress bars, tooltips, snackbar, paper, card, divider, typography.
-- `motion`: Motion's spring presets, entrances and stagger; `ripple`, the
+- `motion`: everything GPUI Kinetic exports (springs, entrances, stagger,
+  the motion speed factor), re-exported as `gpui_mui::motion`, with MUI's press
+  and exit durations and the entrances of a dialog, menu and toast; `ripple`, the
   press ripple; `interaction`, how strongly a control answers hover, press
   and selection.
 - `tokens`: MUI's durations, easings, elevations, state opacities and type
@@ -51,12 +55,12 @@ Things Material UI 9.6.0 and Motion 15.0.1 ship that this crate leaves out:
 
 - **The focus ring** (`theme.focusVisible`): off by default upstream. The
   controls draw their own ring (`base::focus_ring`).
-- **`colorSpace`**: off by default upstream; colors come from the gpui-kit
+- **`colorSpace`**: off by default upstream; colors come from the GPUI Kit
   theme, not from a CSS color space.
 - **Density scaling**: off by default upstream; sizes are the ones MUI has
   without it, scaled only by the host's zoom (`scale::set_scale`).
 - **The `reducedMotion` modes** (`theme.motion.reducedMotion`): a host has its
-  own setting, `motion_scale`, and GPUI's `reduce_motion`.
+  own setting, `motion::speed::set`, and GPUI's `reduce_motion`.
 - **Roving focus in `Menu` and `Select`'s list** (`MenuList`): MUI moves DOM
   focus from row to row. A menu here keeps the focus on one handle and moves a
   highlight, so it already is one tab stop, and the arrow keys, Home and End
@@ -79,31 +83,32 @@ Things Material UI 9.6.0 and Motion 15.0.1 ship that this crate leaves out:
 
 ```toml
 [dependencies]
-gpui-mui = "0.1"
+gpui-mui = "0.2"
 ```
 
 Or straight from this repository, at a tag:
 
 ```toml
 [dependencies]
-gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.1.0" }
+gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.2.0" }
 ```
 
 A project that runs `cargo deny` must allow a git source in `deny.toml`
 (`[sources] allow-git`).
 
-The crate depends on gpui-kit `0.9.1` or any later 0.9.x. It is built and tested
+The crate depends on GPUI Kit `0.9.1` or any later 0.9.x. It is built and tested
 against 0.9.1; a consumer who meets a break with a later 0.9.x should pin
-`=0.9.1`.
+`=0.9.1`. It also depends on GPUI Kinetic 0.1, which pins the same GPUI as GPUI
+Kit 0.9.1.
 
 ## Setting up a host
 
-gpui-kit is set up as in any program that uses it: `gpui_kit::init(cx)` when
+GPUI Kit is set up as in any program that uses it: `gpui_kit::init(cx)` when
 the application starts, before a window opens. Then three things for this
 crate, once, at start:
 
 1. **Assets.** The controls draw a few Material Icons, which `gpui_mui::Assets`
-   serves; for any other path it hands over to gpui-kit's own assets, which
+   serves; for any other path it hands over to GPUI Kit's own assets, which
    the kit's components need. Use it as the application's asset source, or
    serve your own files first and hand every other path to it:
 
@@ -114,7 +119,7 @@ crate, once, at start:
 2. **Scale.** Sizes are in design units. `gpui_mui::scale::px` turns them
    into GPUI's pixels at the factor set with `scale::set_scale` (1 until
    then), so a host that zooms sets its zoom there and uses the same `px` for
-   its own sizes. `motion_scale::set` stretches every motion by a factor of 1
+   its own sizes. `motion::speed::set` stretches every motion by a factor of 1
    or more, so that a window capture can catch an animation half way.
 
 3. **`Host`.** What the controls draw in the host's own way: how opaque a
@@ -134,4 +139,4 @@ crate, once, at start:
    .set(cx);
    ```
 
-Colors always come from the active gpui-kit theme.
+Colors always come from the active GPUI Kit theme.
