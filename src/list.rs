@@ -24,7 +24,7 @@ use gpui_kit::{
 
 use super::base::{Base, Ink, OnClick, OnSecondary, focus_ring, secondary};
 use super::interaction::{self, Interaction, lift, pressed};
-use super::motion::{SNAPPY, scaled};
+use super::motion::{SNAPPY, SpringPolicy as _, scaled};
 use super::tokens::{curve, duration, easing};
 use crate::host::Host;
 use crate::icons::Glyph;

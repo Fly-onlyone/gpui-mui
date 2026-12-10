@@ -38,6 +38,8 @@ Members:
 - [[Surfaces Module]] — from `card`, `card_fill`, `card_piece`, `paper`
 - [[Host Module]] — from `DEFAULT`
 - [[List Module]] — from `subheader`
+- [[Menu Module]] — from `track`
+- [[Scale Module]] — from `set_scale`
 - [[Snackbar Module]] — from `snackbar`
 - [[ListItemButton]] — from `render`
 

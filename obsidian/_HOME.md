@@ -6,11 +6,11 @@ tags: [moc, home]
 
 A graph-linked tour of the codebase. **Start with the architecture flows**, then drill into crates, modules and patterns.
 
-> **gpui-mui** is a Rust codebase of 1 crate and 42 source files. This vault maps its architecture, modules and conventions.
+> **gpui-mui** is a Rust codebase of 1 crate and 41 source files. This vault maps its architecture, modules and conventions.
 
 ## 🦀 Core
 
-- [[01-Core/gpui-mui/_index|gpui-mui/]] — unofficial port of Material UI components and Motion springs to GPUI.
+- [[01-Core/gpui-mui/_index|gpui-mui/]] — unofficial port of Material UI components to GPUI, with motion from GPUI Kinetic.
 
 ## 🔌 External Integrations
 

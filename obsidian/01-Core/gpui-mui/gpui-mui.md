@@ -4,11 +4,11 @@ tags: [core, gpui-mui]
 
 # gpui-mui
 
-> Unofficial port of Material UI components and Motion springs to GPUI.
+> Unofficial port of Material UI components to GPUI, with motion from GPUI Kinetic.
 
 ## What it does
 
-A Rust library that gives GPUI applications the look and the motion of Material UI. Material UI cannot run in a native window, so each component here copies the anatomy, sizes and behaviour of its Material UI 9.6.0 namesake, with a few changes of the crate's own. Springs follow Motion 15.0.1. Colors come from the active gpui-kit theme. It is an unofficial port, not affiliated with Material UI or Motion.
+A Rust library that gives GPUI applications the look and the motion of Material UI. Material UI cannot run in a native window, so each component here copies the anatomy, sizes and behaviour of its Material UI 9.6.0 namesake, with a few changes of the crate's own. Colors come from the active GPUI Kit theme. The motion engine, the springs after Motion 15.0.1 and the entrances, comes from GPUI Kinetic and is re-exported as `gpui_mui::motion`; this crate adds the Material UI values on top. It is an unofficial port, not affiliated with Material UI or Motion.
 
 Three things GPUI cannot do shape the result: it cannot scale an element, blur what is behind one, or space letters apart. So entrances fade and travel without scaling, and cards are kept dense instead of blurred.
 
@@ -19,9 +19,9 @@ Three things GPUI cannot do shape the result: it cannot scale an element, blur w
 
 ## How it works
 
-The crate root only declares the modules and re-exports `Host`, `Assets` and `Glyph`. Components build on shared parts. [[Base Module]] gives every pressable control its hover, focus, press and ripple, using [[Ripple Module]]. [[Tokens Module]] holds the numbers, and [[Interaction Module]] how strongly controls answer the pointer. [[Motion Module]] and [[Motion Scale Module]] hold springs, entrances and the global slowdown. [[Scale Module]] turns design units into pixels at the host's zoom.
+The crate root only declares the modules and re-exports `Host`, `Assets` and `Glyph`. Components build on shared parts. [[Base Module]] gives every pressable control its hover, focus, press and ripple, using [[Ripple Module]]. [[Tokens Module]] holds the numbers, and [[Interaction Module]] how strongly controls answer the pointer. [[Motion Module]] holds the springs, entrances and the global slowdown; they come from GPUI Kinetic, with the Material UI presets added. [[Scale Module]] turns design units into pixels at the host's zoom.
 
-A host sets itself up once: serve icons with `Assets`, set zoom with `scale::set_scale`, and lend its look with `Host::set`. Without a `Host`, defaults are plain: opaque surfaces and theme colors. The host must also call gpui-kit's own init first. The only dependency is gpui-kit; `unsafe` code is forbidden.
+A host sets itself up once: serve icons with `Assets`, set zoom with `scale::set_scale`, and lend its look with `Host::set`. Without a `Host`, defaults are plain: opaque surfaces and theme colors. The host must also call GPUI Kit's own init first. The crate depends on GPUI Kit and GPUI Kinetic; `unsafe` code is forbidden.
 
 ## Items
 
@@ -38,8 +38,7 @@ Modules:
 - [[Interaction Module]] — how strongly a control answers the pointer: one set of numbers for hover, press and selection, read by every control in `mui`.
 - [[List Module]] — `List`: rows that can be pressed, a heading over a group of them, and a folder that opens and closes.
 - [[Menu Module]] — `Menu`: a short list of choices that opens beside the control that asked for it.
-- [[Motion Module]] — how things move: springs, entrances and stagger.
-- [[Motion Scale Module]] — the factor every motion is stretched by.
+- [[Motion Module]] — how things move: the springs, entrances and stagger of gpui-kinetic, and the durations and entrances Material UI gives its components.
 - [[Ripple Module]] — the ripple a control answers a press with.
 - [[Scale Module]] — the size factor every component is drawn at: the host's zoom.
 - [[Select Module]] — `Select`, in MUI's outlined variant and small size.
@@ -50,9 +49,19 @@ Modules:
 - [[Text Field Module]] — `TextField`, in MUI's outlined variant and small size.
 - [[Tokens Module]] — the numbers behind the components.
 
+## Depends on
+
+- [[Scale Module]] — uses `px`
+
+## Used by
+
+- [[Listbox]] — from `render`
+- [[Menu]] — from `render`
+
 ## Gotchas
 
-- gpui-kit is declared as any 0.9.x version, on purpose, since a library does not pin exactly. It is built and tested with 0.9.1.
+- GPUI Kit is declared as any 0.9.x version, on purpose, since a library does not pin exactly. It is built and tested with 0.9.1.
+- Version 0.2.0 moved the motion engine out to GPUI Kinetic. The motion factor is now `gpui_mui::motion::speed`, and the presets that only an application used were removed from `motion`.
 - Size values in this crate are design units, not pixels. Always go through `px` from [[Scale Module]].
 - The zoom factor is per thread, while the motion factor is process-wide.
 - The package includes only `src`, `icons`, the README, the notice and the license.

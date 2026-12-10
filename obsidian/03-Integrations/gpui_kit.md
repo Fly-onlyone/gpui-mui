@@ -8,7 +8,9 @@ tags: [integration]
 
 ## What it does
 
-gpui-kit is the one dependency of this crate. It brings GPUI itself, the base animation and motion helpers, the component library (theme, icon, input, layout helpers) and default assets. This crate adds the Material UI look on top of it, and takes its theme colors from it. So almost every module imports from it: elements and styling from the root, `component` for the theme, `Input` and `Icon`, and `base::motion` for transitions and springs.
+GPUI Kit is the UI kit this crate is built on. It brings GPUI itself, the base animation and motion helpers, the component library (theme, icon, input, layout helpers) and default assets. This crate adds the Material UI look on top of it, and takes its theme colors from it. So almost every module imports from it: elements and styling from the root, `component` for the theme, `Input` and `Icon`, and `base::motion` for transitions and springs.
+
+The other dependency, GPUI Kinetic, supplies the motion engine. It uses the same GPUI types as GPUI Kit, so the two must resolve to one copy of GPUI.
 
 ## Used for
 
@@ -33,7 +35,7 @@ The dependency is declared in `Cargo.toml` as `gpui-kit = "0.9.1"`, which accept
 
 Three places carry the link:
 - Theme: `ActiveTheme` gives the primary, foreground and border colors that components read. [[Host Module]] can override some of them.
-- Motion: modules alias `gpui_kit::base::motion` as `kit` and call its `transition` for animated colors and numbers, and its `spring` to follow a moving target.
+- Motion: modules alias `gpui_kit::base::motion` as `kit` and call its `transition` for animated colors and numbers, and its `spring` to follow a moving target. A spring from GPUI Kinetic reaches `kit::spring` through `SpringPolicy::policy` in [[Motion Module]].
 - Assets: `Assets` in [[Icons Module]] serves this crate's SVG icons first, then falls back to the kit's default assets, which the kit's components need.
 
 The host must call the kit's own init first, then set the zoom and the `Host`.
@@ -44,6 +46,7 @@ The host must call the kit's own init first, then set the zoom and the `Host`.
 - The kit's `Input` is used by [[Text Field Module]] with its own border and fill off.
 - The crate lints against calling the kit's `px` directly, because that skips the host's zoom. Only [[Scale Module]] is allowed to.
 - A host that serves its own icons must pass every other path to this crate's `Assets`, or the kit's components lose theirs.
+- GPUI types such as `Animation` and `Pixels` cross between GPUI Kit and GPUI Kinetic. A new version of one that moves to another GPUI makes the types of the two differ, and the build fails until both agree again.
 
 ## See also
 

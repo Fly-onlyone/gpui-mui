@@ -8,7 +8,7 @@ tags: [core, gpui-mui, module]
 
 ## What it does
 
-The components draw from the active gpui-kit theme. This module lets an application that wants a different look, such as translucent glass, tinted borders or brand colors, tell them through one [[Host]] value set once at start. Without a host, every field has a plain default, so the crate also works by itself.
+The components draw from the active GPUI Kit theme. This module lets an application that wants a different look, such as translucent glass, tinted borders or brand colors, tell them through one [[Host]] value set once at start. Without a host, every field has a plain default, so the crate also works by itself.
 
 ## Source
 

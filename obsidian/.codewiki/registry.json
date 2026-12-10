@@ -45,11 +45,6 @@
     "kind": "concept"
   },
   {
-    "id": "type:gpui_mui::motion::Enter",
-    "path": "01-Core/gpui-mui/Enter.md",
-    "kind": "concept"
-  },
-  {
     "id": "mod:gpui_mui::feedback",
     "path": "01-Core/gpui-mui/Feedback Module.md",
     "kind": "concept"
@@ -100,6 +95,16 @@
     "kind": "concept"
   },
   {
+    "id": "type:gpui_mui::autocomplete::Listbox",
+    "path": "01-Core/gpui-mui/Listbox.md",
+    "kind": "concept"
+  },
+  {
+    "id": "type:gpui_mui::list::ListFolder",
+    "path": "01-Core/gpui-mui/ListFolder.md",
+    "kind": "concept"
+  },
+  {
     "id": "type:gpui_mui::list::ListItemButton",
     "path": "01-Core/gpui-mui/ListItemButton.md",
     "kind": "concept"
@@ -125,11 +130,6 @@
     "kind": "concept"
   },
   {
-    "id": "mod:gpui_mui::motion_scale",
-    "path": "01-Core/gpui-mui/Motion Scale Module.md",
-    "kind": "concept"
-  },
-  {
     "id": "mod:gpui_mui::ripple",
     "path": "01-Core/gpui-mui/Ripple Module.md",
     "kind": "concept"
@@ -152,11 +152,6 @@
   {
     "id": "mod:gpui_mui::snackbar",
     "path": "01-Core/gpui-mui/Snackbar Module.md",
-    "kind": "concept"
-  },
-  {
-    "id": "type:gpui_mui::motion::Spring",
-    "path": "01-Core/gpui-mui/Spring.md",
     "kind": "concept"
   },
   {

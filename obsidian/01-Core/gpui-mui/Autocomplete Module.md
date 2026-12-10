@@ -24,7 +24,7 @@ The scroll position lives in a keyed state, `Scroll`. When the highlighted row c
 
 The surface is a `surfaces::paper` at elevation 8. In a dark theme, `lift` decides how much white to blend over the popover color, as MUI's overlay does. It starts at MUI's share for that elevation (about 12%) and lowers it in half-point steps until every text that was readable on the plain surface still reaches the AA contrast ratio. In a light theme the plain popover color is used.
 
-The paper is wrapped in `anchored` and `deferred`. It attaches to the field's bottom-left corner, sits 4 pixels below, and snaps into the window with a 16 pixel margin. A left press on the paper calls `prevent_default` and stops propagation, so the field keeps the focus.
+The paper plays the menu entrance, `Enter::menu()`, which comes from the `EnterPresets` trait of the motion module and is a short drop on the snappy spring. It is wrapped in `anchored` and `deferred`. It attaches to the field's bottom-left corner, sits 4 pixels below, and snaps into the window with a 16 pixel margin. A left press on the paper calls `prevent_default` and stops propagation, so the field keeps the focus.
 
 ## Items
 
@@ -40,19 +40,17 @@ The paper is wrapped in `anchored` and `deferred`. It attaches to the field's bo
 - `type OnIndex = Rc<dyn Fn(usize, &mut Window, &mut App)>` — what a chosen row does: it is given the row's place in the list.
 - `pub struct Choice` — one choice.
 - `pub struct Group` — choices under one heading.
-- `pub struct Listbox` — the list under a field. Rows are counted across the groups, in order.
+- [[Listbox]] — the list under a field.
 - `struct Scroll` — the scroll position of a list, and the row it last brought into view.
 
 ## Depends on
 
 - [[Contrast Module]] — uses `AA`, `Rgb`, `WHITE`, `over`
-- [[ListItemButton]] — uses `new`, `secondary`
-- [[List Module]] — uses `subheader`
-- [[Motion Module]] — uses `enter`
-- [[Scale Module]] — uses `px`
-- [[Surfaces Module]] — uses `paper`
 - [[Glyph]] — uses `Glyph`
-- [[Enter]] — uses `MENU`
+
+## Used by
+
+- [[Listbox]] — from `Listbox`, `group`, `render`
 
 ## Gotchas
 
