@@ -23,7 +23,7 @@ use gpui_kit::{
 use super::base::{Base, Ink, OnClick, focus_ring};
 use super::feedback;
 use super::interaction::{self, pressed};
-use super::motion::{SNAPPY, scaled};
+use super::motion::{SNAPPY, SpringPolicy as _, scaled};
 use super::tokens::{self, Variant, curve, duration, easing};
 use crate::icons::Glyph;
 use crate::scale::px;

@@ -35,7 +35,7 @@ use gpui_kit::{
 };
 
 use super::list::{self, ListItemButton};
-use super::motion::{Enter, EnterExt as _};
+use super::motion::{Enter, EnterExt as _, EnterPresets as _};
 use super::surfaces;
 use crate::icons::Glyph;
 use crate::scale::px;
@@ -414,7 +414,7 @@ impl RenderOnce for Menu {
             )
             .enter(
                 ElementId::NamedChild(std::sync::Arc::new(ElementId::Name(self.id)), "in".into()),
-                Enter::MENU,
+                Enter::menu(),
             );
 
         let on_close = self.on_close;

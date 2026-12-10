@@ -32,7 +32,7 @@ use gpui_kit::{
 };
 
 use super::list::{self, ListItemButton};
-use super::motion::{Enter, EnterExt as _};
+use super::motion::{Enter, EnterExt as _, EnterPresets as _};
 use super::surfaces;
 use crate::contrast::{self, Rgb};
 use crate::icons::Glyph;
@@ -308,7 +308,7 @@ impl RenderOnce for Listbox {
                     .overflow_y_scroll()
                     .track_scroll(&handle),
             )
-            .enter(named("in"), Enter::MENU);
+            .enter(named("in"), Enter::menu());
 
         deferred(
             anchored()
