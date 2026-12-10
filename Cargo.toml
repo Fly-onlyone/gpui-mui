@@ -19,8 +19,8 @@ all = { level = "warn", priority = -1 }
 # Any 0.9.x on purpose: a library does not pin exactly. Built and tested
 # against 0.9.1.
 gpui-kit = "0.9.1"
-# Springs, entrances and stagger. The path is for local work until the crate
-# is published; the version stays so that the package can be.
+# Springs, entrances, stagger and the motion speed factor, re-exported as
+# `motion`. Any 0.1.x, as for the kit above.
 gpui-kinetic = "0.1.0"
 
 # Debug information for the dependencies (the UI kit above all) and the
