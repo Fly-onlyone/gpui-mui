@@ -2085,6 +2085,8 @@ dependencies = [
 [[package]]
 name = "gpui-kinetic"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "83c0251bfdff1c345c98e6efba904e8d8a454e5131cb93501b523f2658e9d204"
 dependencies = [
  "gpui-pre",
 ]
