@@ -43,6 +43,7 @@ Members:
 
 - `selected` marks the choice in effect and gives the row the selected look. It is not the keyboard highlight, which the menu keeps separately.
 - An item has no click handler of its own. The menu reports a choice by the item's place, counted through all sections.
+- The item has no motion of its own. The entrance and the row's springs belong to [[Menu]] and [[ListItemButton]].
 
 ## See also
 

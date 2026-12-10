@@ -18,7 +18,7 @@ This module holds the icons the components draw and the asset source that serves
 
 The `icons!` macro takes a constant name and a file name. For each one it makes a `Glyph` with the path `gpui-mui/icons/<file>.svg` and adds the file's bytes to a private list through `include_bytes!`. The crate has icons for close, the four alert tones, the select arrow and the three checkbox states.
 
-`Assets` implements GPUI's `AssetSource`. `load` looks the path up in the embedded list and otherwise passes it to gpui-kit's own assets, because the kit's components need their icons too. `list` returns the crate's icons that match the path, merged with the kit's, without duplicates.
+`Assets` implements GPUI's `AssetSource`. `load` looks the path up in the embedded list and otherwise passes it to the assets of GPUI Kit, because the kit's components need their icons too. `list` returns the crate's icons that match the path, merged with the kit's, without duplicates.
 
 ## Items
 
@@ -26,10 +26,6 @@ The `icons!` macro takes a constant name and a file name. For each one it makes 
 - `const FOLDER_PATH: &str` — where this crate's icons are served.
 - `icons` — declare the crate's icons: embed each file, and name it as a constant.
 - `pub struct Assets` — the crate's asset source: its own icons, then gpui-kit's defaults, which the kit's components need. A host with icons of its own serves them first and hands every other path to this one.
-
-## Used by
-
-- [[Motion Scale Module]] — from `get`
 
 ## Gotchas
 

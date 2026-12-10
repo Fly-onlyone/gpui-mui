@@ -26,16 +26,20 @@ To go back from pixels to design units, divide by `px(1.)`. `paint` in [[Ripple 
 - `pub fn set_scale(factor: f32)` — draw at `factor` from now on, on this thread: 1.5 draws every size half as large again.
 - `pub fn px(n: f32) -> Pixels` — `n` design units in GPUI's pixels, at the current factor.
 
+## Depends on
+
+- [[Host]] — uses `set`
+
 ## Used by
 
 - [[Feedback Module]] — from `alert_action`, `alert_titled`, `chip`, `dots`
-- [[List Module]] — from `bar_glow`, `icon_glow`, `render`, `subheader`
 - [[Surfaces Module]] — from `card_content`, `card_shadow`, `divider`, `text`
+- [[gpui-mui]] — from `dialog`, `menu`, `toast`
+- [[List Module]] — from `bar_glow`, `icon_glow`, `subheader`
 - [[Base Module]] — from `attach`, `focus_ring`
 - [[Button Module]] — from `glow`, `render`
 - [[Ripple Module]] — from `paint`, `paint_pressed`
 - [[Snackbar Module]] — from `snackbar`, `stack`
-- [[Autocomplete Module]] — from `render`
 
 ## Gotchas
 
@@ -43,7 +47,7 @@ To go back from pixels to design units, divide by `px(1.)`. `paint` in [[Ripple 
 - Each test runs on its own thread and starts at 1, so tests do not disturb each other.
 - Do not call GPUI's `px` directly in components; the module allows that lint exception only for itself, and a direct call skips the zoom.
 - `set_scale` does not check its argument. Zero or a negative number is stored as given.
-- This is separate from [[Motion Scale Module]], which stretches time, not size.
+- This is separate from the motion factor (`gpui_mui::motion::speed`, from GPUI Kinetic), which stretches time, not size.
 
 ## See also
 

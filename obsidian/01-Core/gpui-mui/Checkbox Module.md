@@ -37,7 +37,6 @@ The checkbox never changes its own state. The owner passes `check` and an `on_cl
 - [[Base Module]] — uses `Ink`, `OnClick`, `focus_ring`, `new`
 - [[Interaction Module]] — uses `DARK`, `for_mode`
 - [[Tokens Module]] — uses `easing`, `states`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Curve Module]] — uses `EASE_IN_OUT`
 - [[Duration Module]] — uses `SHORTEST`

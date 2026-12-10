@@ -16,7 +16,7 @@ The state of one ripple: where the press happened, when it began, and when it wa
 
 ## How it works
 
-`Wave::new` records the press point and the start time. `release` records the release time, only the first time it is called. `frame` takes the current time and the ripple's opacity pair and returns how much the disc has grown (0 to 1) and how opaque it is; the growth and the fade run side by side, both over the ripple duration stretched by [[Motion Scale Module]].
+`Wave::new` records the press point and the start time. `release` records the release time, only the first time it is called. `frame` takes the current time and the ripple's opacity pair and returns how much the disc has grown (0 to 1) and how opaque it is; the growth and the fade run side by side, both over the ripple duration stretched by the motion factor of GPUI Kinetic.
 
 `moving` tells whether the ripple still changes from frame to frame: false only for a press held at full size. A control uses it to decide whether to keep asking for new frames. `finished` is true once the fade after release has run its time, and the control can drop the wave.
 
@@ -35,7 +35,6 @@ Members:
 ## Depends on
 
 - [[Ripple Module]] — uses `DURATION`, `Point`, `frame`
-- [[Motion Scale Module]] — uses `scaled`
 
 ## Used by
 

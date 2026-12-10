@@ -52,7 +52,6 @@ And 5 more items.
 - [[Base Module]] — uses `Ink`, `OnClick`, `focus_ring`, `new`
 - [[Tokens Module]] — uses `easing`, `elevation`
 - [[Interaction Module]] — uses `current`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Curve Module]] — uses `EASE_IN_OUT`
 - [[Duration Module]] — uses `SHORTEST`
@@ -63,7 +62,7 @@ And 5 more items.
 - In Material UI one invisible input covers everything. Here the halo is `occlude`d so a click on the thumb does not also reach the track and fire twice.
 - A disabled switch gets no click handler on the track. The base also ignores clicks on the thumb.
 - `INSET` is how far the track sits from the left edge. A row that aligns the track with content above should shift the switch left by it.
-- Animations take their time from [[Motion Scale Module]], so a stretched motion also slows the switch.
+- Animations take their time through `scaled` from the motion module, so a stretched motion (the factor of GPUI Kinetic) also slows the switch.
 - The off thumb is grey in every theme; it carries no hue on purpose.
 
 ## See also
