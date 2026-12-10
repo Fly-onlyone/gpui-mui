@@ -18,7 +18,7 @@ This module draws a menu: a short list of choices that opens next to the control
 
 An owner wraps its control in `AnchorBounds::track`. That records the control's bounds after each paint, and calls a `moved` callback when they change, so the menu can be placed from the first frame.
 
-`Menu::render` builds rows from `MenuSection`s: a heading for a labeled section, or a divider between unlabeled ones. Each `MenuItem` becomes a [[ListItemButton]]. The list sits on a raised paper, is no taller than the window minus 96 pixels, and scrolls. When the highlight changes, it scrolls that row into view.
+`Menu::render` builds rows from `MenuSection`s: a heading for a labeled section, or a divider between unlabeled ones. Each `MenuItem` becomes a [[ListItemButton]]. The list sits on a raised paper, is no taller than the window minus 96 pixels, and scrolls. When the highlight changes, it scrolls that row into view. The paper plays the entrance `Enter::menu()` from the `EnterPresets` trait of [[Motion Module]]: a short drop on the snappy spring.
 
 While open, the paper tracks the owner's focus handle and handles keys. Down, Up, Home and End call `step` and report the new row through `on_highlight`. Enter or Space call `on_select`; Escape calls `on_close`. A click on a row calls `on_select`. Behind the paper sits an invisible full-window scrim that takes any button press and calls `on_close`. The paper is anchored under the control, 4 pixels below, aligned to its left or right edge and kept 16 pixels inside the window.
 
@@ -45,6 +45,7 @@ And 1 more private item with no comment.
 
 ## Depends on
 
+- [[Host]] — uses `set`
 - [[MenuItem]] — uses `MenuItem`
 
 ## Used by

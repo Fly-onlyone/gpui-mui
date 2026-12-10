@@ -50,7 +50,6 @@ And 2 more private items with no comment.
 - [[Base Module]] — uses `Ink`, `OnClick`, `focus_ring`, `new`
 - [[Interaction Module]] — uses `current`, `pressed`
 - [[Tokens Module]] — uses `easing`, `spec`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Curve Module]] — uses `EASE_IN_OUT`
 
@@ -66,6 +65,7 @@ And 2 more private items with no comment.
 - The `glow` mix can receive values outside 0 to 1 from an overshooting spring. It clamps blur and alpha at zero so no shadow gets a negative size.
 - `ToggleButtonGroup` does not change its own selection; the caller sets `selected` from its own state.
 - A pressed toggle button fills up instead of sinking, because neighbours share a border.
+- The springs are made with `SpringPolicy::policy` from [[Motion Module]], which turns a GPUI Kinetic spring into the form GPUI Kit follows a target with. The trait must be imported (`SpringPolicy as _`) for the call to compile.
 
 ## See also
 

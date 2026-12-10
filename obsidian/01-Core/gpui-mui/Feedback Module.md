@@ -51,7 +51,6 @@ And 8 more items.
 
 ## Depends on
 
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Tokens Module]] — uses `easing`
 - [[Glyph]] — uses `Glyph`

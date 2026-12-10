@@ -42,25 +42,21 @@ This module holds the building blocks of a list: [[ListItemButton]], a pressable
 - [[ListItemButton]] — A row that can be pressed.
 - `pub type Placed = std::rc::Rc<std::cell::Cell<Option<Bounds<Pixels>>>>` — where a row was drawn in the last frame, in the window.
 - `offset_to_show` — the scroll offset that brings `row` into a list's `view` with the least movement, from the offset `current` it was drawn at. Offsets are GPUI's: 0 at the top, negative as the list scrolls down.
-- `pub struct ListFolder` — A row that opens and closes the rows under it. Whether it is open is the caller's: it says so with `ListFolder::open` in every frame, and a press on the header asks it to change through `ListFolder::on_toggle`. The folder only animates between the two.
+- [[ListFolder]] — A row that opens and closes the rows under it.
 
 And 4 more private items with no comment.
 
 ## Depends on
 
-- [[ListItemButton]] — uses `ListItemButton`, `icon`, `new`, `trailing`
 - [[Interaction Module]] — uses `Interaction`, `lift`
-- [[Base Module]] — uses `OnClick`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
-- [[Tokens Module]] — uses `easing`
-- [[Curve Module]] — uses `EASE_IN_OUT`
-- [[Duration Module]] — uses `STANDARD`
+- [[Host]] — uses `of`
 
 ## Used by
 
 - [[ListItemButton]] — from `ListItemButton`, `placed`, `render`
-- [[Autocomplete Module]] — from `render`
+- [[Listbox]] — from `render`
+- [[ListFolder]] — from `render`
 - [[Menu]] — from `render`
 
 ## Gotchas
@@ -69,6 +65,7 @@ And 4 more private items with no comment.
 - `ListFolder` only animates. A press on its header calls `on_toggle`, and nothing changes until the caller passes a new `open`.
 - A row's fill stops 8 pixels short of the list edges, because half of MUI's 16 pixel padding is the list's own inset.
 - `found` highlights are ignored unless the range lies on character boundaries of the label.
+- The row springs are made with `SpringPolicy::policy` from [[Motion Module]], so the motion factor of GPUI Kinetic stretches them.
 
 ## See also
 

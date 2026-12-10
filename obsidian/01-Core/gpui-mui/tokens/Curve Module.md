@@ -31,10 +31,10 @@ A curve is only data, an array of four `f32`. To use it, pass it to `easing` in 
 - [[Base Module]] — from `new`
 - [[Button Module]] — from `ease`
 - [[Checkbox Module]] — from `render`
-- [[List Module]] — from `render`
 - [[Ripple Module]] — from `frame`
 - [[Switch Module]] — from `render`
 - [[Tabs Module]] — from `render`
+- [[Text Field Module]] — from `render`
 
 ## Gotchas
 

@@ -42,9 +42,9 @@ Members:
 - [[Typeahead]] — uses `active`, `follow_focus`, `press`, `reset`
 - [[Tokens Module]] — uses `easing`, `states`
 - [[Interaction Module]] — uses `current`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Text Field Module]] — uses `HEIGHT`
+- [[Curve Module]] — uses `EASE_OUT`
 
 ## Gotchas
 
