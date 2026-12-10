@@ -2083,6 +2083,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "gpui-kinetic"
+version = "0.1.0"
+dependencies = [
+ "gpui-pre",
+]
+
+[[package]]
 name = "gpui-kit"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2114,8 +2121,9 @@ dependencies = [
 
 [[package]]
 name = "gpui-mui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
+ "gpui-kinetic",
  "gpui-kit",
 ]
 
