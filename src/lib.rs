@@ -27,7 +27,6 @@ pub mod interaction;
 pub mod list;
 pub mod menu;
 pub mod motion;
-pub mod motion_scale;
 pub mod ripple;
 pub mod scale;
 pub mod select;

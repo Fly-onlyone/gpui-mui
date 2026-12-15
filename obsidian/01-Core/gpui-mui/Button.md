@@ -45,7 +45,6 @@ Members:
 - [[Interaction Module]] — uses `current`, `lift`, `pressed`
 - [[Tokens Module]] — uses `spec`, `states`
 - [[Feedback Module]] — uses `tooltip`
-- [[Motion Module]] — uses `SNAPPY`
 - [[Scale Module]] — uses `px`
 - [[Glyph]] — uses `Glyph`
 
@@ -58,6 +57,7 @@ Members:
 - The `id` keys all the button's state. Two buttons with the same id share hover, focus and animation.
 - A disabled button ignores clicks and shows no ripple, but still shows its label.
 - A start icon is pulled into the left padding, and an outlined button's border width is taken out of its padding, so size does not change between kinds.
+- The hover and press springs are built with `SpringPolicy::policy` from [[Motion Module]], so the motion factor of GPUI Kinetic stretches them like every other motion. The trait must be in scope for the call.
 
 ## See also
 

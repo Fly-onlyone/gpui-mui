@@ -31,7 +31,8 @@ A new push to a pull request cancels the older run for it. Runs on `main` are ne
 
 - The commands listed above use `--workspace`, but the repository holds one package, so the flag changes nothing.
 - Format and lints are checked before tests. A format difference fails CI even when everything else is fine; run `cargo fmt --all` before pushing.
-- In `Cargo.toml` the dev profile builds dependencies, including gpui-kit, without debug information and turns off incremental builds, to keep disk use low. Debugging into the kit has no symbols.
+- In `Cargo.toml` the dev profile builds dependencies, including GPUI Kit, without debug information and turns off incremental builds, to keep disk use low. Debugging into the kit has no symbols.
+- The crate has two dependencies, GPUI Kit and GPUI Kinetic. `--locked` means that a new version of either one must be written into `Cargo.lock` and committed, or CI fails.
 - Tests are plain unit tests inside the source files. They need no window, so they run on the CI machine without a display.
 
 ## See also

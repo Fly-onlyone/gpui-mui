@@ -43,9 +43,9 @@ Members:
 - [[Button Module]] — uses `Scale`, `icon_button_metrics`
 - [[Tokens Module]] — uses `easing`, `states`
 - [[Feedback Module]] — uses `tooltip`
-- [[Motion Module]] — uses `SNAPPY`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
+- [[Curve Module]] — uses `EASE_IN_OUT`
+- [[Duration Module]] — uses `SHORTEST`
 
 ## Used by
 
@@ -57,6 +57,7 @@ Members:
 - A tooltip sits on its own inner layer, named after its text. GPUI keeps a pending tooltip with its element until the pointer moves, so a button whose press changes its text, such as a toggle, would show the old text. A new text makes a new layer, and the old tooltip goes with it.
 - `tab_stop(false)` removes only the Tab stop. The pointer still presses the button, and a pointer press never gives it focus.
 - A disabled button ignores clicks and stays neutral, even with a tint set.
+- The icon's spring is made with `SpringPolicy::policy` from [[Motion Module]], so the motion factor of GPUI Kinetic stretches it.
 
 ## See also
 

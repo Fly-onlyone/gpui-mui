@@ -16,7 +16,7 @@ tags: [core, gpui-mui]
 
 ## How it works
 
-A `Glyph` wraps a `&'static str`. `new` and `as_str` are `const`. It implements gpui-kit's `IconNamed`, whose `path` returns that string, so gpui-kit's `Icon::new` can draw it. The crate's own icons are declared in [[Icons Module]] with a macro that builds the path `gpui-mui/icons/<name>.svg` and embeds the file in the binary.
+A `Glyph` wraps a `&'static str`. `new` and `as_str` are `const`. It implements the `IconNamed` trait of GPUI Kit, whose `path` returns that string, so the `Icon::new` of GPUI Kit can draw it. The crate's own icons are declared in [[Icons Module]] with a macro that builds the path `gpui-mui/icons/<name>.svg` and embeds the file in the binary.
 
 ## Items
 
@@ -31,10 +31,10 @@ Members:
 ## Used by
 
 - [[Autocomplete Module]] — from `Choice`, `new`
-- [[List Module]] — from `ListFolder`, `new`
 - [[Text Field Module]] — from `TextField`, `icon`
 - [[Button]] — from `Button`, `icon`
 - [[IconButton]] — from `IconButton`, `new`
+- [[ListFolder]] — from `ListFolder`, `new`
 - [[ListItemButton]] — from `ListItemButton`, `icon`
 - [[MenuItem]] — from `MenuItem`, `icon`
 - [[Select]] — from `Select`, `icon`

@@ -16,7 +16,7 @@ The standard transition times of Material UI as `Duration` constants, from 150 m
 
 ## How it works
 
-A component passes a duration to `scaled` in [[Motion Scale Module]], so that a host that stretches motion for a capture stretches this too, and then to a transition with a curve from [[Curve Module]]. For example a switch uses `SHORTEST`, a text field outline uses `SHORTER`, and a drawer uses `ENTERING_SCREEN` or `LEAVING_SCREEN` depending on its direction.
+A component passes a duration to `scaled` from [[Motion Module]], which is the function of GPUI Kinetic that stretches a time by the host's motion factor, so a host that stretches motion for a capture stretches this too. The component then hands it to a transition with a curve from [[Curve Module]]. For example a switch uses `SHORTEST`, a text field outline uses `SHORTER`, and a drawer uses `ENTERING_SCREEN` or `LEAVING_SCREEN` depending on its direction.
 
 ## Items
 
@@ -32,11 +32,11 @@ A component passes a duration to `scaled` in [[Motion Scale Module]], so that a 
 
 - [[Motion Module]] — from `drawer`, `glide`
 - [[Checkbox Module]] — from `render`
-- [[List Module]] — from `render`
 - [[Switch Module]] — from `render`
 - [[Tabs Module]] — from `render`
 - [[Text Field Module]] — from `render`
 - [[IconButton]] — from `render`
+- [[ListFolder]] — from `render`
 - [[ListItemButton]] — from `render`
 
 ## Gotchas

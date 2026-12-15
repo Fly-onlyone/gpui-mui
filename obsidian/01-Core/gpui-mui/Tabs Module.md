@@ -22,7 +22,7 @@ On each render `Tabs` gives every tab a key (its `Tab::key`, or its place) and a
 
 Key presses go through `focus_key` and `focus_target`, which wraps with `step` from [[Menu Module]]: Left, Right, Home and End. The target gets the focus and scrolls into view. Selecting is separate and is done by a click, Enter or Space.
 
-The bar is measured. After painting, the row stores each tab's left and width. `bar` turns the selected tab's box into the bar's box (60% wide, at most 88). The bar's left and width then follow on the `SNAPPY` spring from [[Motion Module]], so it slides between tabs. It appears only once the selected tab has been measured.
+The bar is measured. After painting, the row stores each tab's left and width. `bar` turns the selected tab's box into the bar's box (60% wide, at most 88). The bar's left and width then follow on the `SNAPPY` spring, a preset of GPUI Kinetic that [[Motion Module]] re-exports. `SpringPolicy::policy` turns it into a spring GPUI Kit can follow a target with, so the bar slides between tabs. It appears only once the selected tab has been measured.
 
 If the focused tab was closed, `refocus` returns the selected tab, and the focus moves there after the frame is drawn.
 
@@ -51,11 +51,10 @@ And 3 more private items with no comment.
 - [[Base Module]] — uses `Base`, `Ink`, `OnClick`, `OnSecondary`
 - [[Interaction Module]] — uses `current`, `pressed`
 - [[Menu Module]] — uses `Key`, `step`
-- [[Motion Module]] — uses `SNAPPY`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Tokens Module]] — uses `easing`
 - [[Curve Module]] — uses `EASE_IN_OUT`
+- [[Duration Module]] — uses `SHORTEST`
 
 ## Gotchas
 

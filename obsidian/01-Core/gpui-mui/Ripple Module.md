@@ -18,7 +18,7 @@ GPUI can clip only to plain rectangles, so a disc would spill over rounded corne
 
 ## How it works
 
-For each wave, `paint` asks `Wave::frame` how far the disc has grown (0 to 1) and how opaque it is. Growth and fade both use the ease-in-out curve over `DURATION`, stretched by [[Motion Scale Module]]. A released wave fades while it may still be growing, as in Material UI.
+For each wave, `paint` asks `Wave::frame` how far the disc has grown (0 to 1) and how opaque it is. Growth and fade both use the ease-in-out curve over `DURATION`, stretched by the motion factor of GPUI Kinetic (`gpui_mui::motion::speed`). A released wave fades while it may still be growing, as in Material UI.
 
 `origin` picks the start: the pressed point, or the middle for a keyboard press or a centered ripple (icon buttons). `size` gives the final diameter, enough to reach the farthest corner.
 
@@ -46,7 +46,6 @@ When motion is reduced, the control calls `paint_pressed` instead: a flat tint o
 ## Depends on
 
 - [[Wave]] — uses `Wave`, `frame`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Tokens Module]] — uses `easing`
 - [[Curve Module]] — uses `EASE_IN_OUT`
