@@ -41,6 +41,20 @@ Members:
 - [[Base Module]] — from `Touch`, `new`, `press`
 - [[Ripple Module]] — from `paint`
 
+## Tested by
+
+10 tests inline in `src/ripple.rs`.
+
+```sh
+cargo test -p gpui-mui --lib ripple::
+```
+
+## What the tests protect
+
+One test follows a `Wave` through its life, and another checks the `frame` function it uses. They hold in place that a held press never finishes and stops moving once fully grown, that a release makes it move again as it fades, that a second `release` keeps the first time, and that `finished` turns true only after the fade has run its full stretched duration. The `frame` test checks growth from 0 to 1, opacity rising from the first to the second value, steady while held, and fading after release, even while still growing.
+
+Not protected: `Wave::frame` is checked only through the free `frame` function, so its saturating subtraction for a `now` before the start is not exercised. Nobody tests a press given as `None` versus `Some`, since `Wave` only stores it, or the motion-factor stretch with a factor above 1.
+
 ## Gotchas
 
 - A second `release` does nothing, so the first release time counts.

@@ -49,6 +49,20 @@ Members:
 - [[Duration Module]] — uses `STANDARD`
 - [[Glyph]] — uses `Glyph`
 
+## Tested by
+
+7 tests inline in `src/list.rs`.
+
+```sh
+cargo test -p gpui-mui --lib list::
+```
+
+## What the tests protect
+
+No test builds or renders a `ListFolder`. The tests inline in `src/list.rs` reach this file but check only its helpers: `offset_to_show`, `fill`, `icon_color`, `bar_glow` and `bar_place`. Through the folder's header row, they pin down how its [[ListItemButton]] tints an icon and how its selected bar moves.
+
+Nothing protects what the folder promises: that the rows appear only while it is open or still animating, that the arrow turns half a turn, that `on_toggle` is the header's press handler, or that a folder without `on_toggle` ignores presses. A change to the transition, the `MotionReveal` wrapping or the id scheme would pass every test.
+
 ## Gotchas
 
 - The caller must keep the open state and pass it each frame. A folder with no `on_toggle` shows the state it is given, and a press changes nothing.

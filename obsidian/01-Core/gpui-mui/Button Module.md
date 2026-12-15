@@ -58,6 +58,20 @@ And 2 more private items with no comment.
 - [[Button]] — from `Button`, `render`
 - [[IconButton]] — from `IconButton`, `render`
 
+## Tested by
+
+4 tests inline in `src/button.rs`.
+
+```sh
+cargo test -p gpui-mui --lib button::
+```
+
+## What the tests protect
+
+The tests hold the measurements that make a button look like Material UI's. A contained button at medium and small size has the heights of `Button.js`, and the kind of button changes the width and never the height. The paddings of each kind and size, and the icon sizes of a button and an icon button, are the listed numbers. The shadows of `glow` are checked at rest, on hover and pressed: the blur grows on hover, shrinks when pressed, the halo shows only on hover, the inner shadow only when pressed, and an overshooting spring never gives a negative blur or alpha.
+
+Not tested: the colors of each tone, the transitions over `HOVER_TIME`, clicks, focus, the ripple, disabled buttons, and `ToggleButtonGroup`, its borders and its selection. These need a window and the host's theme.
+
 ## Gotchas
 
 - `Metrics::of` gives an outlined button one pixel less padding than a contained one in MUI's terms; the code subtracts the outline width from the padding so all kinds have the same height.

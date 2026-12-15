@@ -60,6 +60,20 @@ Submodules: [[Curve Module]], [[Duration Module]].
 - [[Interaction Module]] — from `LIGHT_RATIO`
 - [[Ripple Module]] — from `frame`
 
+## Tested by
+
+7 tests inline in `src/tokens.rs`.
+
+```sh
+cargo test -p gpui-mui --lib tokens::
+```
+
+## What the tests protect
+
+The tests inline in `src/tokens.rs` pin the shared numbers so that a stray edit shows. The seven durations are checked against Material UI's milliseconds. Every easing curve starts at 0, ends at 1 and rises in between, and ease-out is ahead of ease-in at the halfway point. `states` returns the dark set for a dark theme, with hover and selected stronger there than in the light set and the same focus. `elevation` returns three layers, none at level 0, matches one row of MUI's table in full, uses the three layer opacities, and casts a longer shadow at each higher level; levels above 24 equal 24. `elevation_between` equals its ends at 0 and 1, lies between them at half, and never asks for a negative blur when overshooting. The text styles test (`text_styles_keep_their_sizes_and_weights`) checks the button, body and caption sizes, the button's weight, capitals only on the overline, headings shrinking with depth, and a floor on size and line height for every variant.
+
+Not protected: most of the 25-row elevation table is checked only through a few rows and the monotonic reach. The weight and line height of most variants are not asserted, and `SPACING` has no test. Zoom through `px` is not tested here.
+
 ## Gotchas
 
 - Offsets and blurs go through `px` from [[Scale Module]], so shadows follow the host's zoom.

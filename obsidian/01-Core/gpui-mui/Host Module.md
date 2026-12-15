@@ -39,6 +39,10 @@ The host is stored as a GPUI global. `Host::set` stores it. `Host::of` reads it 
 
 - [[Host]] — from `DEFAULT`, `of`
 
+## Tested by
+
+No test file reaches this code within three steps.
+
 ## Gotchas
 
 - `Host::of` never fails: forgetting to call `set` just gives the plain look.

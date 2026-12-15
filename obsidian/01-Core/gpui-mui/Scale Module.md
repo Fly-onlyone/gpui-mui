@@ -41,6 +41,20 @@ To go back from pixels to design units, divide by `px(1.)`. `paint` in [[Ripple 
 - [[Ripple Module]] — from `paint`, `paint_pressed`
 - [[Snackbar Module]] — from `snackbar`, `stack`
 
+## Tested by
+
+1 test inline in `src/scale.rs`.
+
+```sh
+cargo test -p gpui-mui --lib scale::
+```
+
+## What the tests protect
+
+One test checks the promise of the module: at the start the factor is 1 and `px` equals GPUI's own `px`; after `set_scale(1.5)` every length is one and a half times larger; and dividing a scaled length by `px(1.0)` gives the design units back. It then resets the factor to 1. Because each test runs on its own thread, this does not disturb other tests.
+
+Not protected: a zero, negative or non-finite factor, which `set_scale` stores as given. The per-thread behaviour, that another thread does not see the factor, has no test. Components that must call `px` instead of GPUI's `px` are not checked here, only a lint guards that.
+
 ## Gotchas
 
 - The factor is per thread. It is meant for the main thread, the only one that draws. Setting it on another thread does nothing for the window.

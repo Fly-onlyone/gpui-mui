@@ -56,6 +56,20 @@ And 5 more items.
 - [[Curve Module]] — uses `EASE_IN_OUT`
 - [[Duration Module]] — uses `SHORTEST`
 
+## Tested by
+
+6 tests inline in `src/switch.rs`.
+
+```sh
+cargo test -p gpui-mui --lib switch::
+```
+
+## What the tests protect
+
+The tests inline in `src/switch.rs` protect the numbers and the colors, which are pure. The measurements match Material UI: the whole switch size, the halo equal to the height, and the thumb centred on the track. `halo_left` goes from 0 to 20, never leaves the switch, and the thumb overhangs both ends of the track by the same 3 pixels. `Look::of` is checked for on, off and disabled in both themes: an on switch uses the primary color with the track at half opacity, an off switch has a grey thumb on a track of the text color, and a disabled one fades, with its on thumb lighter than primary in a light theme and darker in a dark one. `lighten` and `darken` are checked against MUI's channel math.
+
+Not protected: `Switch::render` is never run. Nothing checks that a click on the thumb or the track calls `on_change` with the opposite value and only once, that a disabled switch takes no click, the transitions, the focus ring, or the hover halo strength.
+
 ## Gotchas
 
 - The switch does not toggle itself. If the caller does not feed the new `on` back, the thumb animates back.

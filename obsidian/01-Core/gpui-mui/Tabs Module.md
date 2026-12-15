@@ -56,6 +56,20 @@ And 3 more private items with no comment.
 - [[Curve Module]] — uses `EASE_IN_OUT`
 - [[Duration Module]] — uses `SHORTEST`
 
+## Tested by
+
+10 tests inline in `src/tabs.rs`.
+
+```sh
+cargo test -p gpui-mui --lib tabs::
+```
+
+## What the tests protect
+
+The tests inline in `src/tabs.rs` protect the focus rules and the bar's geometry, all as plain functions. The arrow keys, Home and End move the focus and wrap at both ends, a row of one has nowhere to go, and Up, Down, Enter, Space and other keys are not focus keys. `tab_stop` picks the focused tab while focus is in the row and otherwise the selected one, clamped when the selection is past the end or the row is empty. `refocus` keeps the focus on its tab when another tab closes or the row is reordered, and sends it to the selected tab, clamped, when its own tab is gone, or nowhere when no tab is left. `bar` is centred at 60% of the tab, stops at 88 wide, and never leaves its tab.
+
+Not protected: `Tabs::render` is never run. Nothing checks the spring that slides the bar, the scrolling of a new selection into view, the real focus calls, the ignoring of modified keys, the keys given to tabs, `on_select` and `on_secondary` wiring, or the label cut at 180 units.
+
 ## Gotchas
 
 - Give every tab of a row a key, or none. Mixing them can make two tabs share one key.
