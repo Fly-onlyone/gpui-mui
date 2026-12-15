@@ -58,7 +58,7 @@ Submodules: [[Curve Module]], [[Duration Module]].
 - [[Base Module]] — from `new`
 - [[Feedback Module]] — from `indeterminate`
 - [[Interaction Module]] — from `LIGHT_RATIO`
-- [[List Module]] — from `render`
+- [[Ripple Module]] — from `frame`
 
 ## Gotchas
 

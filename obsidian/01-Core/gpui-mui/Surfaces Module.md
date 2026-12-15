@@ -46,8 +46,8 @@ Each function returns a GPUI `Div` that the caller adds children to. Colors and 
 
 ## Used by
 
-- [[Autocomplete Module]] — from `render`
 - [[Snackbar Module]] — from `snackbar`
+- [[Listbox]] — from `render`
 - [[Menu]] — from `render`
 
 ## Gotchas

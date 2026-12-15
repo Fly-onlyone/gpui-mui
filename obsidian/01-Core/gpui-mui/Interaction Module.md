@@ -38,8 +38,6 @@ Three helpers do the arithmetic. `lift` changes a color's lightness and keeps it
 ## Depends on
 
 - [[Tokens Module]] — uses `DARK_STATES`, `LIGHT_STATES`
-- [[Motion Module]] — uses `BOUNCY`
-- [[Spring]] — uses `Spring`
 
 ## Used by
 

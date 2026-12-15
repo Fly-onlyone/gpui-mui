@@ -8,7 +8,7 @@ tags: [core, gpui-mui, module]
 
 ## What it does
 
-A single-line text field in Material UI's outlined, small form. The typing itself is gpui-kit's `Input`, with its own border and fill turned off. This module draws what surrounds it: the outline, an optional icon before the text, and an optional line of help or news under the field. The outline turns primary and gains a second pixel when the field has focus. A field that hides its text is the same field over an input made masked in the state.
+A single-line text field in Material UI's outlined, small form. The typing itself is GPUI Kit's `Input`, with its own border and fill turned off. This module draws what surrounds it: the outline, an optional icon before the text, and an optional line of help or news under the field. The outline turns primary and gains a second pixel when the field has focus. A field that hides its text is the same field over an input made masked in the state.
 
 ## Source
 
@@ -18,7 +18,7 @@ A single-line text field in Material UI's outlined, small form. The typing itsel
 
 The caller makes an `InputState` and passes it to `TextField::new` with an id. `icon`, `disabled` and `helper` are optional.
 
-`render` first decides the outline color: faded when disabled, the accent when focused or in error, a hover tint under the pointer, otherwise the text color at 23%. The accent is the error color when the helper's tone is `Tone::Error`, otherwise primary. The outline and a second inner line animate between colors with the ease-out curve, timed through [[Motion Scale Module]].
+`render` first decides the outline color: faded when disabled, the accent when focused or in error, a hover tint under the pointer, otherwise the text color at 23%. The accent is the error color when the helper's tone is `Tone::Error`, otherwise primary. The outline and a second inner line animate between colors with the ease-out curve, timed through `scaled`, so the motion factor of GPUI Kinetic stretches them.
 
 The second pixel is an inset shadow, not a thicker border, so the text does not move when focus comes. The field is 40 units high with 14 units of side padding. A helper becomes a small caption under the field, colored by its tone, with 14 units of margin each side.
 
@@ -41,10 +41,10 @@ And 4 more private items with no comment.
 - [[Base Module]] — uses `new`
 - [[Feedback Module]] — uses `Tone`
 - [[Interaction Module]] — uses `current`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Curve Module]] — uses `EASE_OUT`
 - [[Duration Module]] — uses `SHORTER`
+- [[Glyph]] — uses `Glyph`
 
 ## Used by
 

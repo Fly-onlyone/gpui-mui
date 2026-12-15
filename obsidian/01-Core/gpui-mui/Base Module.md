@@ -44,9 +44,9 @@ A key press produces a keyboard click, which starts a centered ripple and releas
 - [[Motion Module]] — uses `PRESS_IN`, `PRESS_OUT`
 - [[Curve Module]] — uses `EASE_IN_OUT`, `EASE_OUT`
 - [[Interaction Module]] — uses `current`
-- [[Motion Scale Module]] — uses `scaled`
 - [[Scale Module]] — uses `px`
 - [[Tokens Module]] — uses `easing`
+- [[IconButton]] — uses `tab_stop`
 
 ## Used by
 
@@ -56,8 +56,8 @@ A key press produces a keyboard click, which starts a centered ripple and releas
 - [[ListItemButton]] — from `ListItemButton`, `render`
 - [[Select]] — from `Select`, `render`
 - [[Button Module]] — from `render`
-- [[List Module]] — from `ListFolder`
 - [[Snackbar Module]] — from `Content`
+- [[Switch Module]] — from `render`
 
 ## Gotchas
 

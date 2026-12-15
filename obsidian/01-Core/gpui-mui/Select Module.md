@@ -20,7 +20,7 @@ The module can also let a user type letters on the closed control to jump to a c
 
 The owner keeps the open state and the menu state. It passes `open(true)` to the [[Select]] while the list shows, and builds the list with `menu`, which uses `menu_width` so the list is as wide as the control, never under 160.
 
-On render, [[Select]] reads the typing state kept for its id, and tells it whether the control has focus. It animates the outline color and a second inner pixel line with the shared transition helpers, scaled by [[Motion Scale Module]]. A click, Enter or Space calls the owner's `on_click`; a click first resets the typed word.
+On render, [[Select]] reads the typing state kept for its id, and tells it whether the control has focus. It animates the outline color and a second inner pixel line with the shared transition helpers, stretched by the motion factor of GPUI Kinetic. A click, Enter or Space calls the owner's `on_click`; a click first resets the typed word.
 
 When the owner asked for typeahead and the select is closed and enabled, a key down goes through `typed_text`, then `Typeahead::press`. The answer is a `Typed` value: `Ignored` leaves the key alone, `Taken` swallows it, `Chose(place)` swallows it and calls the owner's `on_choose` with the place of the label found.
 

@@ -40,7 +40,7 @@ use gpui_kit::{
 use super::base::{Base, Ink, OnClick, OnSecondary, focus_ring, secondary};
 use super::interaction::{self, pressed};
 use super::menu::{self, Key};
-use super::motion::{SNAPPY, scaled};
+use super::motion::{SNAPPY, SpringPolicy as _, scaled};
 use super::tokens::{curve, duration, easing};
 use crate::scale::px;
 

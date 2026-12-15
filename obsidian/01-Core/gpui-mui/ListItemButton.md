@@ -49,16 +49,16 @@ Members:
 - [[List Module]] — uses `FONT`, `ICON`, `ICON_GAP`, `INDENT`
 - [[Base Module]] — uses `Ink`, `OnClick`, `OnSecondary`, `focus_ring`
 - [[Interaction Module]] — uses `current`, `found`, `lift`, `pressed`
-- [[Motion Module]] — uses `SNAPPY`
-- [[Motion Scale Module]] — uses `scaled`
+- [[Host]] — uses `of`, `set`
 - [[Scale Module]] — uses `px`
 - [[Tokens Module]] — uses `easing`
 - [[Curve Module]] — uses `EASE_IN_OUT`
+- [[Duration Module]] — uses `SHORTEST`
 
 ## Used by
 
-- [[List Module]] — from `ListFolder`, `render`, `rows`
-- [[Autocomplete Module]] — from `render`
+- [[ListFolder]] — from `ListFolder`, `render`, `rows`
+- [[Listbox]] — from `render`
 - [[Menu]] — from `render`
 
 ## Gotchas
@@ -67,6 +67,7 @@ Members:
 - `highlighted` only draws the hover look. It does not move focus or make the row respond to keys.
 - A `tint` keeps the icon's hue in every state, but the fill, bar and ripple stay in the primary color.
 - A `found` range that is empty, past the label, or not on character boundaries is dropped silently.
+- The row's springs are made with `SpringPolicy::policy` from [[Motion Module]], so the motion factor of GPUI Kinetic stretches them.
 
 ## See also
 

@@ -8,7 +8,7 @@ tags: [moc, core]
 
 ## Folders
 
-- [[01-Core/gpui-mui/_index|gpui-mui]] — 37 notes
+- [[01-Core/gpui-mui/_index|gpui-mui]] — 36 notes
 
 ## See also
 
