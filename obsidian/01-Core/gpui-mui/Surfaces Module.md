@@ -50,6 +50,10 @@ Each function returns a GPUI `Div` that the caller adds children to. Colors and 
 - [[Listbox]] — from `render`
 - [[Menu]] — from `render`
 
+## Tested by
+
+No test file reaches this code within three steps.
+
 ## Gotchas
 
 - `card_piece` pieces have no shadow, on purpose: a shadow on each piece would show a seam at every joint. Only the `Top` piece has the hairline, and borders are only on the sides, plus the top and bottom ends.

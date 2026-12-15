@@ -47,6 +47,9 @@ macro_rules! icons {
 
 icons! {
     CLOSE = "close",
+    // `@mui/icons-material` 9.6.0 has no `CheckCircleOutline` or
+    // `ErrorOutline` any more: these two are `CheckCircleOutlined` and
+    // `ErrorOutlineOutlined`, kept under their old file names.
     SUCCESS = "check-circle-outline",
     INFO = "info-outlined",
     WARNING = "report-problem-outlined",

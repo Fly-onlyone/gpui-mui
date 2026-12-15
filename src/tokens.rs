@@ -337,7 +337,7 @@ mod tests {
     }
 
     #[test]
-    fn text_styles_are_the_trading_agent_ones() {
+    fn text_styles_keep_their_sizes_and_weights() {
         let button = Variant::Button.spec();
         assert_eq!(button.size, 14.0);
         assert_eq!(button.weight, FontWeight::SEMIBOLD);

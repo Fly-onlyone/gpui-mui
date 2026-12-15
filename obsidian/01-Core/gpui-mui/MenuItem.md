@@ -39,6 +39,18 @@ Members:
 - [[Menu Module]] — from `MenuSection`, `items`
 - [[Menu]] — from `render`
 
+## Tested by
+
+4 tests inline in `src/menu.rs`.
+
+```sh
+cargo test -p gpui-mui --lib menu::
+```
+
+## What the tests protect
+
+The tests in `src/menu.rs` run in the same file as `MenuItem` but do not touch it. They check `step` and two sizes. No test builds a `MenuItem`, calls its setters, or checks that `Menu::render` passes the icon, tint, selected flag and trailing element on to the row. A mistake there, such as dropping the tint, would pass every test.
+
 ## Gotchas
 
 - `selected` marks the choice in effect and gives the row the selected look. It is not the keyboard highlight, which the menu keeps separately.

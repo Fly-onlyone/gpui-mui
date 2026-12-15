@@ -59,6 +59,20 @@ And 4 more private items with no comment.
 - [[ListFolder]] — from `render`
 - [[Menu]] — from `render`
 
+## Tested by
+
+7 tests inline in `src/list.rs`.
+
+```sh
+cargo test -p gpui-mui --lib list::
+```
+
+## What the tests protect
+
+The tests inline in `src/list.rs` check the pure helpers, not the drawn rows. They hold in place that `offset_to_show` scrolls by the least amount: not at all when the row is in view, up to the row's bottom edge when it is below, down to its top edge when it is above. They check that `fill` uses exactly the four row strengths of the dark `Interaction` set, and that `icon_color` keeps a tint's hue and saturation in every state while an untinted icon is muted, primary or accent. They check that the selected bar is shorter than a row and has three glow layers, none inset, and that `bar_place` puts the bar in place at 1, hides it left of the row at 0, and never gives a negative or over-tall height when a spring dips or overshoots.
+
+Not protected: `ListItemButton::render`, `ListFolder::render` and `subheader` are never run by a test. Nothing checks the row height with a `secondary` line, the indent per `level`, the `found` range filter, the folder's open and closed behaviour, or the click handlers. The light `Interaction` set is not used, and `bar_glow` and `icon_glow` are checked only for shape, not color.
+
 ## Gotchas
 
 - The bar spring starts at its target, so a row that first appears selected shows its bar at once instead of sliding.

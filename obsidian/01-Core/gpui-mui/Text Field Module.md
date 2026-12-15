@@ -50,6 +50,10 @@ And 4 more private items with no comment.
 
 - [[Select]] — from `render`
 
+## Tested by
+
+No test file reaches this code within three steps.
+
 ## Gotchas
 
 - A disabled field gets a faded fill and is not wired for hover, and it never counts as focused.

@@ -52,6 +52,20 @@ The paper plays the menu entrance, `Enter::menu()`, which comes from the `EnterP
 
 - [[Listbox]] — from `Listbox`, `group`, `render`
 
+## Tested by
+
+1 test inline in `src/autocomplete.rs`.
+
+```sh
+cargo test -p gpui-mui --lib autocomplete::
+```
+
+## What the tests protect
+
+One test holds the dark-theme overlay formula: no lift at elevation 0, and about 5% at elevation 1, 12% at 8 and 16% at 24, the values of Material UI's overlay table. It also checks that the list's own elevation lifts more than a plain paper.
+
+Nothing else here is tested. The `lift` search that lowers the white share until text stays at AA, the layout of groups and headings, the row numbering passed to `on_select`, the empty state and the scroll handling have no test. Those need a window or a theme, so a change to them would pass the tests unnoticed.
+
 ## Gotchas
 
 - Nothing covers the window behind the list, unlike a menu. The field must still take presses, so the host has to close the list itself when the field loses focus.

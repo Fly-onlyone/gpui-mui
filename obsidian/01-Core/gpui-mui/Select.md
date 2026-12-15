@@ -46,6 +46,20 @@ Members:
 - [[Text Field Module]] — uses `HEIGHT`
 - [[Curve Module]] — uses `EASE_OUT`
 
+## Tested by
+
+15 tests inline in `src/select.rs`.
+
+```sh
+cargo test -p gpui-mui --lib select::
+```
+
+## What the tests protect
+
+Two tests reach `Select` itself. One checks `takes_typing`: it is off unless the owner called `typeahead`, on for an enabled closed select, and off when the list is open or the select is disabled. Another pins the layout numbers: the arrow keeps one pixel of its reserved room, sits on the middle line, and the height is 40, the same as a text field.
+
+Not protected: `render` is never run. Nothing checks the outline color for disabled, open, focused or hovered, the second inner line, the icon tint, the truncated label, or the wrapped click handler that ignores a Space while a word is under way and resets the word otherwise. The key handler that calls `on_choose` and swallows keys is also untested, as is the `Typed` outcome mapping. The typing rules live in [[Typeahead]] and are tested there.
+
 ## Gotchas
 
 - `takes_typing` is true only for an enabled, closed select whose owner called `typeahead`. An open list has keys of its own.

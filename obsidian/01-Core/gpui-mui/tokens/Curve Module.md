@@ -36,6 +36,20 @@ A curve is only data, an array of four `f32`. To use it, pass it to `easing` in 
 - [[Tabs Module]] — from `render`
 - [[Text Field Module]] — from `render`
 
+## Tested by
+
+7 tests inline in `src/tokens.rs`.
+
+```sh
+cargo test -p gpui-mui --lib tokens::
+```
+
+## What the tests protect
+
+One test in `src/tokens.rs` runs all four curves through `easing`. For each, progress 0 gives about 0, progress 1 gives about 1, and a quarter of the way is behind three quarters, so none is flat or reversed. It also checks that `EASE_OUT` is ahead of `EASE_IN` at the halfway point, which guards against swapping the two.
+
+Not protected: the control point numbers themselves. A small change to one of the four values would still start at 0, end at 1 and rise, so it would pass. The tests do not compare against Material UI's published curves or check the shape between the points.
+
 ## Gotchas
 
 - Always call `easing` on a curve. The constants are not functions.
