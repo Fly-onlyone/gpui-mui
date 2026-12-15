@@ -52,6 +52,20 @@ And 3 more private items with no comment.
 - [[Host]] — uses `of`
 - [[Glyph]] — uses `Glyph`
 
+## Tested by
+
+2 tests inline in `src/snackbar.rs`.
+
+```sh
+cargo test -p gpui-mui --lib snackbar::
+```
+
+## What the tests protect
+
+Two tests inline in `src/snackbar.rs` check constants only. One pins the sizes to the values Material UI names: minimum and maximum width, the corner offset, the gap between toasts, the elevation, and the padding of the toast, message and action. The other checks that the header logo is no taller than the line of a caption, so it does not stretch the header.
+
+Not protected: `snackbar` and `stack` are never run. Nothing checks that the title, body and action appear, that the close and action buttons get their own ids from the toast's id, that a header without a host name or logo holds only the close button, that the toast takes clicks and the stack does not, or the pinning to the bottom right corner. A layout or wiring mistake would pass every test.
+
 ## Gotchas
 
 - `MAX_WIDTH` is not from Material UI. It is the host's own limit so that long text wraps.

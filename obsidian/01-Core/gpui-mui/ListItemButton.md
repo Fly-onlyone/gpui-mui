@@ -61,6 +61,20 @@ Members:
 - [[Listbox]] — from `render`
 - [[Menu]] — from `render`
 
+## Tested by
+
+7 tests inline in `src/list.rs`.
+
+```sh
+cargo test -p gpui-mui --lib list::
+```
+
+## What the tests protect
+
+The tests inline in `src/list.rs` check the row's pure helpers. The fill's opacity equals the dark `Interaction` strength for each of rest, hover, selected and selected-and-hovered. A tinted icon keeps its hue and saturation at rest, hovered and selected, with or without a lift, while an untinted icon is muted, primary or the accent. The selected bar is shorter than a row, has three non-inset glow layers, and `bar_place` is at its place at 1, out of sight at 0, and never negative or taller than the row when the spring overshoots. `offset_to_show` is checked for a row in view, below it and above it.
+
+Not protected: `render` itself. No test checks the 36 and 52 pixel heights, the indent per `level`, the `found` range filter that drops bad ranges, the `highlighted` hover look, the `leading` and `trailing` slots, the click and secondary-press wiring, or that `placed` is filled each frame. These can change with every test still green.
+
 ## Gotchas
 
 - A `leading` control, such as a checkbox, takes its own clicks; they do not reach the row's click handler.

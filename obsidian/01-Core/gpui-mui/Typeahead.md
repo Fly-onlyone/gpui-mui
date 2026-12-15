@@ -47,6 +47,20 @@ Members:
 
 - [[Select]] — from `render`
 
+## Tested by
+
+15 tests inline in `src/select.rs`.
+
+```sh
+cargo test -p gpui-mui --lib select::
+```
+
+## What the tests protect
+
+`Typeahead` is the best-tested part of the file, because it has no window types. The tests type keys 100 ms apart and check each answer. They hold in place: a letter chooses the next label beginning with it, further letters narrow the word, the same letter again cycles on and wraps round, a label that itself starts with a doubled letter is typed and not cycled, and a pause past 750 ms starts a new word. A space with no word is ignored so it can open the list, but inside a word it is a letter. The choice already in effect gives `Taken` and not `Chose`. A key that is not one character is ignored, a list with no labels takes the key and chooses nothing, and losing focus forgets the word so a later space is ignored again.
+
+Not protected: labels with empty or padded text, and upper case in labels or keys, are not tested, so the trimming and lowercasing could break unseen. The wrap-around of the search start after a miss, and a `Chose` place when empty labels sit before the match, have no test either.
+
 ## Gotchas
 
 - `Chose` carries the place among all labels given, not among the searched ones, so empty labels do not shift it.

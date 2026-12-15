@@ -27,11 +27,26 @@ The `icons!` macro takes a constant name and a file name. For each one it makes 
 - `icons` — declare the crate's icons: embed each file, and name it as a constant.
 - `pub struct Assets` — the crate's asset source: its own icons, then gpui-kit's defaults, which the kit's components need. A host with icons of its own serves them first and hands every other path to this one.
 
+## Tested by
+
+2 tests inline in `src/icons.rs`.
+
+```sh
+cargo test -p gpui-mui --lib icons::
+```
+
+## What the tests protect
+
+The tests hold two promises. Every embedded icon loads through `Assets` under the crate's icon folder, and its bytes are an SVG with a 24 unit view box and a path, so a new file that is empty, not an SVG or drawn on another grid fails. Paths that the crate does not own still reach the kit: a kit icon loads, an unknown path under the crate's folder is an error, and listing the crate's folder returns exactly the embedded icons.
+
+They do not check how an icon looks, that a file matches the icon of `@mui/icons-material` it was taken from, or that each constant points to the file its name suggests. Merging in `list` without duplicates is checked only through that count.
+
 ## Gotchas
 
 - The host must register `Assets` as its asset source, or serve its own icons first and hand every other path on to `Assets`. Otherwise the crate's icons do not load.
 - Loading an unknown path under `gpui-mui/icons/` is an error, not an empty result.
 - Icons are filled shapes on a 24 unit grid. A test checks this for every embedded file, so a new file must follow the same form.
+- The file names of `SUCCESS` and `ERROR` are old. `@mui/icons-material` 9.6.0 dropped `CheckCircleOutline` and `ErrorOutline`, so `check-circle-outline.svg` is now drawn from `CheckCircleOutlined`, and `error-outline.svg` equals `ErrorOutlineOutlined`. The names stayed so that no path changed.
 
 ## See also
 

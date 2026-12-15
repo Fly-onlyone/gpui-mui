@@ -50,6 +50,20 @@ Three helpers do the arithmetic. `lift` changes a color's lightness and keeps it
 - [[Text Field Module]] — from `render`
 - [[Button]] — from `render`
 
+## Tested by
+
+5 tests inline in `src/interaction.rs`.
+
+```sh
+cargo test -p gpui-mui --lib interaction::
+```
+
+## What the tests protect
+
+The tests hold the rules that relate the numbers, not the numbers. A light theme takes the button, toggle, tab and toggled fills at exactly half of the dark ones, keeps the row fills unchanged, and flips every lift to a darkening. Dark values come back from `for_mode` unchanged. In `DARK`, each row state is stronger than the one before, a press is stronger than a hover, and a row gives back part of its shift, never all. `lift` keeps hue, saturation and alpha and keeps lightness in range, and `pressed` only ever strengthens a fill, moving linearly with progress.
+
+The strengths picked by eye are free to change as long as these relations hold. Not tested: `found` and `found_wash`, the light wash values, `current` reading the active theme, and the `Accent` choice. The contrast of the wash is said to be fitted with a test, but none here checks it.
+
 ## Gotchas
 
 - Rows keep their fills in both modes. Only the button, toggle, tab and toggled fills are halved on a light theme.

@@ -52,6 +52,20 @@ Members:
 
 - [[Snackbar Module]] — from `snackbar`
 
+## Tested by
+
+4 tests inline in `src/button.rs`.
+
+```sh
+cargo test -p gpui-mui --lib button::
+```
+
+## What the tests protect
+
+The tests do not build a `Button`. They hold what it is made from: the height and padding of each kind and size from `Metrics::of`, with the kind changing the width and never the height, the icon sizes, and the shadows of `glow` that a contained button uses at rest, hovered and pressed, with no negative blur from an overshooting spring.
+
+Not tested: `render`, the labels, tones, disabled state, tooltip, click handling and the focus ring. A change to what a click does, or to a color, would pass every test.
+
 ## Gotchas
 
 - The `id` keys all the button's state. Two buttons with the same id share hover, focus and animation.

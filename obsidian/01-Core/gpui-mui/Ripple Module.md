@@ -55,6 +55,20 @@ When motion is reduced, the control calls `paint_pressed` instead: a flat tint o
 - [[Wave]] — from `Wave`, `finished`, `frame`, `moving`
 - [[Base Module]] — from `attach`, `press`
 
+## Tested by
+
+10 tests inline in `src/ripple.rs`.
+
+```sh
+cargo test -p gpui-mui --lib ripple::
+```
+
+## What the tests protect
+
+The tests inline in `src/ripple.rs` protect the geometry and the timing, which are pure functions. A ripple starts at the rounded press point, or in the middle for a keyboard press or a centered ripple. Its size reaches the farthest corner from any press point, and a centered ripple gets MUI's smaller size. Growth and opacity follow the curve: zero at the start, full at the duration, steady while held, fading after release, and a quick click fades while still growing. `rounded_rect` is checked to stay convex and inside its box for several radii, including a radius larger than the box. `clip` is checked to never leave the control's rounded shape or the disc, to leave a small middle disc whole, to take the control's shape when the disc covers it, and to return nothing for a disc outside it. `covers` is checked at both outcomes.
+
+Not protected: `paint` and `paint_pressed` call GPUI and are never run, so the choice between the plain quad and the clipped path, the window-to-control conversion and the skip of a zero-size control are untested. The tests use MUI's opacity pair, not the host's real ones.
+
 ## Gotchas
 
 - `clip` needs both polygons wound the same way as `rounded_rect`. `disc` is built to match; a hand-made polygon wound the other way gives an empty or wrong result.

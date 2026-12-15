@@ -52,6 +52,18 @@ Members:
 - [[Base Module]] — from `new`, `set_tab_stop`
 - [[Snackbar Module]] — from `snackbar`
 
+## Tested by
+
+4 tests inline in `src/button.rs`.
+
+```sh
+cargo test -p gpui-mui --lib button::
+```
+
+## What the tests protect
+
+One test reaches `IconButton`, through `icon_button_metrics`: the icon is 20 pixels at the small size and the whole button 28 pixels, and at medium the button is 40 pixels, the icon plus padding on both sides. Nothing builds the button itself. The toggled and tinted colors, the disabled look, the tab stop switch, the tooltip layer, the pressed sink and the click handling have no test.
+
 ## Gotchas
 
 - A tooltip sits on its own inner layer, named after its text. GPUI keeps a pending tooltip with its element until the pointer moves, so a button whose press changes its text, such as a toggle, would show the old text. A new text makes a new layer, and the old tooltip goes with it.

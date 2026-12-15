@@ -57,6 +57,20 @@ And 2 more private items with no comment.
 - [[Select]] — from `Select`, `render`, `typeahead`
 - [[Typeahead]] — from `expired`, `press`
 
+## Tested by
+
+15 tests inline in `src/select.rs`.
+
+```sh
+cargo test -p gpui-mui --lib select::
+```
+
+## What the tests protect
+
+The tests inline in `src/select.rs` protect most of the typing logic, which is plain values with no window. `menu_width` follows the control but never goes under the minimum. `Typeahead::press` is checked for: a letter choosing the next label that begins with it, letters typed together narrowing the search, the same letter again stepping on and wrapping, a doubled first letter being typed and not cycled, a pause of 750 ms starting a new word, a space belonging to a word under way and being ignored otherwise, the choice already in effect not being chosen again, keys that are not one character being ignored, an empty label list taking the key, and loss of focus forgetting the word. `typed_text` is checked for plain, shifted and accented keys, and for dead keys, Ctrl, Alt, Meta, AltGr and a key with no text, which type nothing. `takes_typing` is checked for asked, open and disabled.
+
+Not protected: `Select::render`, the outline and arrow colors, the click wrapper that drops a Space during a word, and the `menu` builder are never run. The tests pin a few layout numbers, such as the arrow room and the 40 pixel height, but not what is drawn.
+
 ## Gotchas
 
 - Typeahead is off unless the owner calls `typeahead`. It chooses on every key that finds a new choice, so only use it where a choice is cheap, instant and safe to repeat.

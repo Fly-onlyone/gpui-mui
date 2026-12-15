@@ -52,6 +52,20 @@ Members:
 
 - [[Select Module]] — from `menu`
 
+## Tested by
+
+4 tests inline in `src/menu.rs`.
+
+```sh
+cargo test -p gpui-mui --lib menu::
+```
+
+## What the tests protect
+
+No test builds a `Menu`. The tests in `src/menu.rs` check only the free function `step`, which `Menu::render` calls from its key handler: the highlight wraps at both ends, Home and End go to the first and last row, a stale index counts as the last row, and an empty menu answers 0. They also fix two MUI sizes the menu relies on, the row height and the 96 pixel height inset.
+
+Not protected: what `Menu` itself promises. Nothing checks that Enter and Space call `on_select`, that Escape or a press on the scrim calls `on_close`, that a menu with `open(false)` ignores input, that the highlight is counted across sections, that the paper aligns to the start or end edge, or that it stays inside the window.
+
 ## Gotchas
 
 - `highlighted` counts rows through all sections, not within one section.

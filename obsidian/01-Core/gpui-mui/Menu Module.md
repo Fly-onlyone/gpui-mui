@@ -54,6 +54,20 @@ And 1 more private item with no comment.
 - [[Tabs Module]] — from `focus_key`, `focus_target`
 - [[Select Module]] — from `menu`
 
+## Tested by
+
+4 tests inline in `src/menu.rs`.
+
+```sh
+cargo test -p gpui-mui --lib menu::
+```
+
+## What the tests protect
+
+The tests inline in `src/menu.rs` pin down `step`, the rule for moving the highlight. It wraps at both ends on Down and Up, Home goes to the first row and End to the last, an index past the end counts as the last row so a stale highlight never panics, and an empty menu always answers 0. A fourth test ties two sizes to MUI's numbers: `list::ROW_HEIGHT` is 6 + 24 + 6 pixels, and the height inset is twice 48.
+
+Not protected: everything that draws or reacts. `Menu::render`, the key handler, the scrim that closes the menu, the `open(false)` state that takes no input, `AnchorBounds::track`, the section headings and dividers, and the placement under the anchor have no test. A change to which key selects a row, or to what Escape does, would pass.
+
 ## Gotchas
 
 - `step` wraps at both ends and clamps a stale index to the last row, so an old highlight never panics.
