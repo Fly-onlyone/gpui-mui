@@ -1,9 +1,10 @@
 [package]
 name = "gpui-mui"
 description = "Unofficial port of Material UI components to GPUI, with motion from GPUI Kinetic"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
-rust-version = "1.95"
+# gpui 0.3.0 calls `str::trim_prefix`, unstable before 1.100.
+rust-version = "1.100"
 license = "Apache-2.0"
 repository = "https://github.com/Fly-onlyone/gpui-mui"
 readme = "README.md"
@@ -16,12 +17,18 @@ include = ["/src/**", "/icons/**", "/README.md", "/NOTICE", "/LICENSE"]
 all = { level = "warn", priority = -1 }
 
 [dependencies]
-# Any 0.9.x on purpose: a library does not pin exactly. Built and tested
-# against 0.9.1.
-gpui-kit = "0.9.1"
+# Any 1.x on purpose: a library does not pin exactly. Built and tested
+# against 1.0.0, which runs on Zed's published gpui 0.3.0.
+gpui-kit = "1.0.0"
 # Springs, entrances, stagger and the motion speed factor, re-exported as
-# `motion`. Any 0.1.x, as for the kit above.
-gpui-kinetic = "0.1.0"
+# `motion`. Any 0.2.x, as for the kit above; 0.2 is the one on gpui 0.3.0.
+gpui-kinetic = "0.2.0"
+
+# The upstream releases the ported values were last checked against. The
+# weekly workflow `upstream.yml` compares them with the newest on npm.
+[package.metadata.upstream]
+mui = "9.6.0"
+motion = "15.0.2"
 
 # Debug information for the dependencies (the UI kit above all) and the
 # incremental cache take tens of gigabytes. Dependencies are built without
