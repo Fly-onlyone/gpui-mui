@@ -59,6 +59,10 @@ A key press produces a keyboard click, which starts a centered ripple and releas
 - [[Snackbar Module]] — from `Content`
 - [[Switch Module]] — from `render`
 
+## Tested by
+
+No test file reaches this code within three steps.
+
 ## Gotchas
 
 - The focus handle is made with `tab_index(0).tab_stop(true)` on the handle itself. GPUI ignores those settings on the element when it tracks an existing handle, so without them no control would be reachable with Tab.

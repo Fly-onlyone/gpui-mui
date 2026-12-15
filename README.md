@@ -10,7 +10,7 @@ sponsored by Material UI (MUI) or Motion. Each component follows the anatomy,
 sizes and behaviour of its Material UI namesake, with a few changes of
 this crate's own; every number copied from upstream names its
 source file in a comment. It currently follows **Material UI 9.6.0** and
-**Motion 15.0.1**. `NOTICE` holds both projects' licenses.
+**Motion 15.0.2**. `NOTICE` holds both projects' licenses.
 
 It was written for the [CodeWiki](https://github.com/Fly-onlyone/CodeWiki)
 desktop app, which uses it.
@@ -51,7 +51,7 @@ order: the setting could end on one choice and the control on another.
 
 ## Not ported
 
-Things Material UI 9.6.0 and Motion 15.0.1 ship that this crate leaves out:
+Things Material UI 9.6.0 and Motion 15.0.2 ship that this crate leaves out:
 
 - **The focus ring** (`theme.focusVisible`): off by default upstream. The
   controls draw their own ring (`base::focus_ring`).
@@ -83,23 +83,28 @@ Things Material UI 9.6.0 and Motion 15.0.1 ship that this crate leaves out:
 
 ```toml
 [dependencies]
-gpui-mui = "0.2"
+gpui-mui = "0.3"
 ```
 
 Or straight from this repository, at a tag:
 
 ```toml
 [dependencies]
-gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.2.0" }
+gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.3.0" }
 ```
 
 A project that runs `cargo deny` must allow a git source in `deny.toml`
 (`[sources] allow-git`).
 
-The crate depends on GPUI Kit `0.9.1` or any later 0.9.x. It is built and tested
-against 0.9.1; a consumer who meets a break with a later 0.9.x should pin
-`=0.9.1`. It also depends on GPUI Kinetic 0.1, which pins the same GPUI as GPUI
-Kit 0.9.1.
+The crate depends on GPUI Kit `1.0.0` or any later 1.x, and on GPUI Kinetic
+0.2. It is built and tested against GPUI Kit 1.0.0, which runs on Zed's
+published `gpui` 0.3.0; GPUI Kinetic 0.2 pins that same `gpui`. A consumer who
+meets a break with a later 1.x should pin `=1.0.0`. It needs Rust 1.100 or
+newer. For GPUI Kit 0.9 (on `gpui-pre` 0.3.12), use gpui-mui 0.2.
+
+A weekly workflow (`.github/workflows/upstream.yml`) opens an issue when a
+newer Material UI, Motion, GPUI Kit or GPUI Kinetic is out, and builds the
+crate against the newest versions its requirements allow.
 
 ## Setting up a host
 

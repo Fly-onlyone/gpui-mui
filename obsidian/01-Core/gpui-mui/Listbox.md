@@ -46,6 +46,20 @@ Members:
 - [[Scale Module]] — uses `px`
 - [[Surfaces Module]] — uses `paper`
 
+## Tested by
+
+1 test inline in `src/autocomplete.rs`.
+
+```sh
+cargo test -p gpui-mui --lib autocomplete::
+```
+
+## What the tests protect
+
+The one test in `src/autocomplete.rs` checks `overlay_alpha`, the share of white laid over the raised paper in a dark theme: zero at elevation 0, MUI's published values at elevations 1, 8 and 24, and more at the list's elevation than at 1. That keeps the dark-theme lift of the paper in step with MUI.
+
+Not protected: `Listbox::render` is never run by a test. Nothing checks that rows are counted across groups, that an empty group is skipped, that the "No options" line appears, that the highlighted row is scrolled into view once per change, that `on_select` gets the right place, or the anchoring under the field. The public `lift` function, which lowers the white share until every text keeps AA contrast, has no test either, so a change there passes unnoticed.
+
 ## Gotchas
 
 - A press on the list keeps the focus in the field: the mouse-down is stopped, so typing goes on after a click on a row.

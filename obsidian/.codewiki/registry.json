@@ -30,6 +30,16 @@
     "kind": "concept"
   },
   {
+    "id": "workflow:.github/workflows/ci.yml",
+    "path": "05-Operations/CI Workflow (ci.yml).md",
+    "kind": "workflow"
+  },
+  {
+    "id": "workflow:.github/workflows/upstream.yml",
+    "path": "05-Operations/CI Workflow (upstream.yml).md",
+    "kind": "workflow"
+  },
+  {
     "id": "mod:gpui_mui::contrast",
     "path": "01-Core/gpui-mui/Contrast Module.md",
     "kind": "concept"
@@ -50,6 +60,11 @@
     "kind": "concept"
   },
   {
+    "id": "ops:push-to-release",
+    "path": "05-Operations/From Push to Release.md",
+    "kind": "operations"
+  },
+  {
     "id": "type:gpui_mui::icons::Glyph",
     "path": "01-Core/gpui-mui/Glyph.md",
     "kind": "concept"
@@ -57,6 +72,11 @@
   {
     "id": "crate:gpui_mui",
     "path": "01-Core/gpui-mui/gpui-mui.md",
+    "kind": "concept"
+  },
+  {
+    "id": "crate:root-python",
+    "path": "01-Core/gpui-mui-python/gpui-mui (gpui-mui-python).md",
     "kind": "concept"
   },
   {
@@ -130,6 +150,11 @@
     "kind": "concept"
   },
   {
+    "id": "flow:crates",
+    "path": "00-Architecture/Package Dependency Flow.md",
+    "kind": "flow"
+  },
+  {
     "id": "mod:gpui_mui::ripple",
     "path": "01-Core/gpui-mui/Ripple Module.md",
     "kind": "concept"
@@ -170,6 +195,11 @@
     "kind": "concept"
   },
   {
+    "id": "ops:testing",
+    "path": "05-Operations/Testing.md",
+    "kind": "operations"
+  },
+  {
     "id": "mod:gpui_mui::text_field",
     "path": "01-Core/gpui-mui/Text Field Module.md",
     "kind": "concept"
@@ -190,8 +220,18 @@
     "kind": "concept"
   },
   {
+    "id": "index:00-Architecture",
+    "path": "00-Architecture/_index.md",
+    "kind": "index"
+  },
+  {
     "id": "index:01-Core",
     "path": "01-Core/_index.md",
+    "kind": "index"
+  },
+  {
+    "id": "index:01-Core/gpui-mui-python",
+    "path": "01-Core/gpui-mui-python/_index.md",
     "kind": "index"
   },
   {

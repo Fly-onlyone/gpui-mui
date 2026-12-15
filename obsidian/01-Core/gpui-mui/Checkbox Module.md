@@ -42,6 +42,20 @@ The checkbox never changes its own state. The owner passes `check` and an `on_cl
 - [[Duration Module]] — uses `SHORTEST`
 - [[Glyph]] — uses `Glyph`
 
+## Tested by
+
+5 tests inline in `src/checkbox.rs`.
+
+```sh
+cargo test -p gpui-mui --lib checkbox::
+```
+
+## What the tests protect
+
+The tests hold the checkbox's look as plain values. The size, icon size, padding and start edge are Material UI's small measurements. In both light and dark modes a checked or partly checked box is in the primary color and an unchecked one is muted. The hover tint has the primary hue at the app's hover opacity for every state. A disabled box takes the text color at 26% in light and 30% in dark. Each of the three states has its own icon.
+
+They do not test the rendered element: the focus ring, the click handler, the ripple, the hover transition, or the layout around the icon. They also leave out that the control passes `disabled` as false, so the disabled look is protected in `Look::of` while the control never uses it.
+
 ## Gotchas
 
 - The round area is 9 pixels larger on each side than the icon, so a checkbox looks offset from text above it. `edge_start` pulls it 3 pixels left to line the box up, as MUI's `edge="start"` does.

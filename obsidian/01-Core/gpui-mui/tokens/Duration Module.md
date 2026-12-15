@@ -39,6 +39,20 @@ A component passes a duration to `scaled` from [[Motion Module]], which is the f
 - [[ListFolder]] — from `render`
 - [[ListItemButton]] — from `render`
 
+## Tested by
+
+7 tests inline in `src/tokens.rs`.
+
+```sh
+cargo test -p gpui-mui --lib tokens::
+```
+
+## What the tests protect
+
+One test in `src/tokens.rs` lists all seven constants and checks their milliseconds against Material UI's: 150, 200, 250, 300, 375, then 225 for entering and 195 for leaving. That keeps the shared times from drifting, since every component's motion depends on them.
+
+Not protected: which duration a component chooses. Nothing checks that a switch uses `SHORTEST` or that a drawer uses the screen pair, and nothing checks that components wrap a duration in `scaled` to follow the motion factor.
+
 ## Gotchas
 
 - The constants are not in order by size. `ENTERING_SCREEN` (225) and `LEAVING_SCREEN` (195) sit after `COMPLEX` (375) in the file but are between the others in length.

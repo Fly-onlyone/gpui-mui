@@ -39,6 +39,18 @@ Members:
 - [[MenuItem]] — from `MenuItem`, `icon`
 - [[Select]] — from `Select`, `icon`
 
+## Tested by
+
+2 tests inline in `src/icons.rs`.
+
+```sh
+cargo test -p gpui-mui --lib icons::
+```
+
+## What the tests protect
+
+The two tests in `src/icons.rs` reach `Glyph` through the crate's icon constants. They check that the path of every shipped glyph starts with the crate's icon folder and that `Assets` can load it. They do not test `Glyph::new` or `as_str` on their own, and they do not check what happens when a host serves a glyph path that nothing answers. That failure, an icon drawn empty, would pass every test.
+
 ## Gotchas
 
 - A `Glyph` is only a path. Nothing checks that something serves it. If the host's asset source does not answer for the path, the icon is drawn empty or the load fails.

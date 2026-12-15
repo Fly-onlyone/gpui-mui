@@ -62,6 +62,20 @@ And 8 more items.
 - [[Button]] — from `render`
 - [[IconButton]] — from `render`
 
+## Tested by
+
+3 tests inline in `src/feedback.rs`.
+
+```sh
+cargo test -p gpui-mui --lib feedback::
+```
+
+## What the tests protect
+
+The tests hold only the motion of the indeterminate progress bar, through `indeterminate`. The first bar starts off the left edge and has left by the right edge at 60% of a pass, and stays there. The second bar starts 1.15 s into the 2.1 s pass and then follows the first. In every sample of a pass, a bar's right edge is never left of its left edge.
+
+Nothing tests the alerts, chips, determinate `progress`, dots or the tooltip: their sizes, tints, icons by tone, the neutral chip's colors, or the still bar under reduced motion. Those need a theme and a window, so a change to them passes the tests.
+
 ## Gotchas
 
 - With reduced motion, `linear_progress` shows a still, half-filled bar instead of animating.

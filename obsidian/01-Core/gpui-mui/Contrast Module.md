@@ -39,6 +39,20 @@ Colors are `Rgb` arrays of three sRGB channels from 0 to 1. `over` paints one co
 
 - [[Autocomplete Module]] — from `lift`, `rgb`
 
+## Tested by
+
+7 tests inline in `src/contrast.rs`.
+
+```sh
+cargo test -p gpui-mui --lib contrast::
+```
+
+## What the tests protect
+
+This module is pure arithmetic, and its tests cover it well. `parse_hex` takes six or eight digits with the `#` and refuses a missing `#`, shorthand and bad digits. `ratio` gives 21 for black on white, 1 for equal colors and the known 4.54 for the boundary gray. An opaque surface ignores the backdrop, and a translucent one is judged by its worse backdrop, with a known dark backdrop costing less. `fit_alpha` returns the floor when the floor already passes, rises until the weakest text reaches AA, stops at the first step that does (one step less fails), and asks less of a text that is weak even on the opaque surface, so glass stays possible.
+
+Not tested: `luminance` on its own, a text list that is empty, the case where `fit_alpha` returns 1.0 because nothing passes, and the `KEEP` share at its edge.
+
 ## Gotchas
 
 - A theme can have text that is below AA even on its opaque surface. Holding it to 4.5 would never succeed, so `readable` asks for the lower of AA and 90% (`KEEP`) of the text's own opaque contrast.
