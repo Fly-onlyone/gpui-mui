@@ -31,6 +31,7 @@ The real dependencies are outside the diagram. The crate depends on GPUI Kit (an
 
 - The diagram shows no arrow, which is right: it means no package imports another, not that the Python script is unrelated. It reads `Cargo.toml` and `Cargo.lock` of the crate.
 - Both Rust dependencies, GPUI Kit and GPUI Kinetic, are plain crates.io requirements. `Cargo.lock` takes them from the registry, so a checkout builds on its own, with no sibling folder needed.
+- The version bump to 0.3.1 changed only the crate's own version in `Cargo.toml`. The dependency requirements did not move.
 
 ## See also
 

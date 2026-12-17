@@ -20,6 +20,8 @@ A host builds a `Listbox` with the field's bounds, adds `Group`s of `Choice`s, s
 
 `Listbox::render` walks the groups in order. A group with no choices is skipped. Each non-empty group adds a heading from `list::subheader`, then one `ListItemButton` for each choice. Rows are numbered across all groups, so the index given to `on_select` counts only choices, not headings.
 
+The rows sit in a div capped at 40% of the window height that scrolls. That div is wrapped in a relative div, and a vertical scrollbar is laid beside it on the same scroll handle, so a list that stops on a whole row still shows that more suggestions are below.
+
 The scroll position lives in a keyed state, `Scroll`. When the highlighted row changes, `render` calls `scroll_to_item` once with the row's place among the children, headings included. That keeps the arrow keys in view without fighting the user's own scrolling on later frames.
 
 The surface is a `surfaces::paper` at elevation 8. In a dark theme, `lift` decides how much white to blend over the popover color, as MUI's overlay does. It starts at MUI's share for that elevation (about 12%) and lowers it in half-point steps until every text that was readable on the plain surface still reaches the AA contrast ratio. In a light theme the plain popover color is used.

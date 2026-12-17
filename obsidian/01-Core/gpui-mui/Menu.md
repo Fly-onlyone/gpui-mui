@@ -16,7 +16,7 @@ tags: [core, gpui-mui]
 
 ## How it works
 
-`render` turns the sections into rows. Each section may add a subheader or a divider, and each item becomes a [[ListItemButton]] that can be selected or highlighted. The rows go in a scrolling list on a paper at elevation 8, which plays the entrance of `Enter::menu` from [[Motion Module]], a short drop on the snappy spring. The paper is anchored under the control, aligned to its start or end edge, and kept inside the window.
+`render` turns the sections into rows. Each section may add a subheader or a divider, and each item becomes a [[ListItemButton]] that can be selected or highlighted. The rows go in a scrolling list on a paper at elevation 8, with a vertical scrollbar beside it (a relative wrapper, one shared scroll handle) so a list that ends on a whole row still shows that more rows follow. The paper plays the entrance of `Enter::menu` from [[Motion Module]], a short drop on the snappy spring. It is anchored under the control, aligned to its start or end edge, and kept inside the window.
 
 When `open` is true, the paper takes keys through the focus handle: the arrow keys, Home and End call `on_highlight` with the new row, Enter and Space call `on_select`, and Escape calls `on_close`. A full-window invisible scrim catches presses outside the paper and calls `on_close`. The `shown` value fades the whole menu while it closes.
 

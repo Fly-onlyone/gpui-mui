@@ -20,7 +20,7 @@ The caller keeps which row is highlighted, because the keys belong to the field.
 
 `render` builds the rows: for each group that has choices it adds a subheader from [[List Module]] and then one [[ListItemButton]] for each choice. When no group has a choice it shows the text set with `empty`, which is "No options" by default.
 
-The highlighted row is found among the list's children, headings included, and a scroll handle brings it into view once each time the highlight changes. The rows sit in a scrolling box at most a share of the window high, on a paper at the autocomplete's elevation. On a dark theme the paper is lifted with a white overlay whose strength keeps the text readable.
+The highlighted row is found among the list's children, headings included, and a scroll handle brings it into view once each time the highlight changes. The rows sit in a scrolling box at most 40% of the window high, on a paper at the autocomplete's elevation. A relative wrapper holds the box and a vertical scrollbar on the same scroll handle, so a list cut off at a whole row still shows that more suggestions are below. On a dark theme the paper is lifted with a white overlay whose strength keeps the text readable.
 
 The paper is the width of the field and plays the entrance of `Enter::menu` from [[Motion Module]]. It is anchored under the field, 4 pixels below it, and kept at least 16 pixels from the window's edge.
 

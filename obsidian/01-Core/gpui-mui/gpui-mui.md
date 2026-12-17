@@ -79,6 +79,7 @@ None of them opens a window, so how a component looks or answers a real click is
 - GPUI Kit is declared as any 1.x version, on purpose, since a library does not pin exactly. It is built and tested with 1.0.0, which runs on Zed's published gpui 0.3.0. GPUI Kinetic is any 0.2.x, the line on the same gpui. Both come from crates.io.
 - The package needs Rust 1.100 or newer, because gpui 0.3.0 calls a standard library function that was unstable before that.
 - Version 0.2.0 moved the motion engine out to GPUI Kinetic. The motion factor is now `gpui_mui::motion::speed`, and the presets that only an application used were removed from `motion`.
+- Version 0.3.1 gave the long lists of [[Menu Module]] and [[Autocomplete Module]] a vertical scrollbar, so a list that ends on a whole row shows that more rows follow.
 - Size values in this crate are design units, not pixels. Always go through `px` from [[Scale Module]].
 - The zoom factor is per thread, while the motion factor is process-wide.
 - The package includes only `src`, `icons`, the README, the notice and the license.

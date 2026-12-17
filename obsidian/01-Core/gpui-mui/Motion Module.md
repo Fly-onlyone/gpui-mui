@@ -68,7 +68,7 @@ Nothing tests `drawer`, which needs a window, nor `SpringPolicy::policy`, nor th
 - `glide` here takes only the elapsed time. The engine's own `glide`, with a total and an easing, is still reachable as `gpui_kinetic::glide`.
 - Every duration and spring goes through `scaled` or `Spring::config`. A host that sets the motion factor above 1 with `speed::set` stretches all motion, so a window capture can catch an animation half way.
 - `PRESS_IN`, `PRESS_OUT` and `TOAST_HOLD` are not Material UI motions; the crate chose them.
-- The engine comes from `gpui-kinetic` 0.2, the line that runs on gpui 0.3.0, as published on crates.io.
+- The engine comes from `gpui-kinetic` 0.2, the line that runs on gpui 0.3.0, as published on crates.io. The 0.3.1 release of this crate did not change that requirement.
 
 ## See also
 
