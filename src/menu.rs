@@ -26,6 +26,7 @@
 
 use std::rc::Rc;
 
+use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     Anchor, AnyElement, App, Bounds, Div, ElementId, FocusHandle, Hsla, InteractiveElement as _,
@@ -406,11 +407,18 @@ impl RenderOnce for Menu {
                     // A press on the menu is not a press outside it.
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             })
+            // The scrollbar shows that a long list goes on: a list that ends on
+            // a whole row gave no sign of the rows below it.
             .child(
-                rows.id(scroll_id)
-                    .max_h(max_height)
-                    .overflow_y_scroll()
-                    .track_scroll(&handle),
+                div()
+                    .relative()
+                    .child(
+                        rows.id(scroll_id)
+                            .max_h(max_height)
+                            .overflow_y_scroll()
+                            .track_scroll(&handle),
+                    )
+                    .vertical_scrollbar(&handle),
             )
             .enter(
                 ElementId::NamedChild(std::sync::Arc::new(ElementId::Name(self.id)), "in".into()),
