@@ -40,7 +40,7 @@ A second workflow runs every Monday and on demand. Its `versions` job runs `.git
 - The commands listed above use `--workspace`, but the repository holds one package, so the flag changes nothing.
 - Format and lints are checked before tests. A format difference fails CI even when everything else is fine; run `cargo fmt --all` before pushing.
 - In `Cargo.toml` the dev profile builds dependencies, including GPUI Kit, without debug information and turns off incremental builds, to keep disk use low. Debugging into the kit has no symbols.
-- The crate has two dependencies, GPUI Kit and GPUI Kinetic, both from crates.io. `--locked` means that a new version of either one must be written into `Cargo.lock` and committed, or CI fails.
+- The crate has two dependencies, GPUI Kit and GPUI Kinetic, both from crates.io. `--locked` means that a new version of either one must be written into `Cargo.lock` and committed, or CI fails. The same holds for the crate's own version: a bump in `Cargo.toml`, such as 0.3.1, needs the matching `Cargo.lock` line committed with it.
 - Tests are plain unit tests inside the source files. They need no window, so they run on the CI machine without a display.
 - The weekly issue is about releases, not failures: a green `versions` job with an open `upstream` issue means something newer exists. `DRY_RUN=1` prints the issue body without calling `gh`.
 

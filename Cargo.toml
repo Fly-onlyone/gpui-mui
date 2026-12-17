@@ -1,7 +1,7 @@
 [package]
 name = "gpui-mui"
 description = "Unofficial port of Material UI components to GPUI, with motion from GPUI Kinetic"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2024"
 # gpui 0.3.0 calls `str::trim_prefix`, unstable before 1.100.
 rust-version = "1.100"

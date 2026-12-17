@@ -90,7 +90,7 @@ Or straight from this repository, at a tag:
 
 ```toml
 [dependencies]
-gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.3.0" }
+gpui-mui = { git = "https://github.com/Fly-onlyone/gpui-mui", tag = "v0.3.1" }
 ```
 
 A project that runs `cargo deny` must allow a git source in `deny.toml`

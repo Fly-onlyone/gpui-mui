@@ -24,6 +24,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use gpui_kit::component::ActiveTheme as _;
+use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     Anchor, App, Bounds, ElementId, Hsla, InteractiveElement as _, IntoElement, MouseButton,
@@ -302,11 +303,17 @@ impl RenderOnce for Listbox {
                 window.prevent_default();
                 cx.stop_propagation();
             })
+            // The scrollbar shows that more suggestions are below the fold.
             .child(
-                rows.id(scroll_id)
-                    .max_h(max_height)
-                    .overflow_y_scroll()
-                    .track_scroll(&handle),
+                div()
+                    .relative()
+                    .child(
+                        rows.id(scroll_id)
+                            .max_h(max_height)
+                            .overflow_y_scroll()
+                            .track_scroll(&handle),
+                    )
+                    .vertical_scrollbar(&handle),
             )
             .enter(named("in"), Enter::menu());
 

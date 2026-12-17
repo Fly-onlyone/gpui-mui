@@ -2562,7 +2562,7 @@ dependencies = [
 
 [[package]]
 name = "gpui-mui"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "gpui-kinetic",
  "gpui-kit",

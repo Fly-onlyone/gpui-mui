@@ -18,7 +18,7 @@ This module draws a menu: a short list of choices that opens next to the control
 
 An owner wraps its control in `AnchorBounds::track`. That records the control's bounds after each paint, and calls a `moved` callback when they change, so the menu can be placed from the first frame.
 
-`Menu::render` builds rows from `MenuSection`s: a heading for a labeled section, or a divider between unlabeled ones. Each `MenuItem` becomes a [[ListItemButton]]. The list sits on a raised paper, is no taller than the window minus 96 pixels, and scrolls. When the highlight changes, it scrolls that row into view. The paper plays the entrance `Enter::menu()` from the `EnterPresets` trait of [[Motion Module]]: a short drop on the snappy spring.
+`Menu::render` builds rows from `MenuSection`s: a heading for a labeled section, or a divider between unlabeled ones. Each `MenuItem` becomes a [[ListItemButton]]. The rows sit in a scrolling div on a raised paper, no taller than the window minus 96 pixels. That div is wrapped in a relative div, and a vertical scrollbar from the kit's `ScrollableElement` is laid beside it, tied to the same scroll handle. A list that ends on a whole row used to show nothing about the rows below it; the bar shows that the list goes on. When the highlight changes, the list scrolls that row into view. The paper plays the entrance `Enter::menu()` from the `EnterPresets` trait of [[Motion Module]]: a short drop on the snappy spring.
 
 While open, the paper tracks the owner's focus handle and handles keys. Down, Up, Home and End call `step` and report the new row through `on_highlight`. Enter or Space call `on_select`; Escape calls `on_close`. A click on a row calls `on_select`. Behind the paper sits an invisible full-window scrim that takes any button press and calls `on_close`. The paper is anchored under the control, 4 pixels below, aligned to its left or right edge and kept 16 pixels inside the window.
 
@@ -75,6 +75,7 @@ Not protected: everything that draws or reacts. `Menu::render`, the key handler,
 - The menu does not close on Tab itself. The owner must close it when its focus handle loses focus.
 - Typing a letter does not jump to a row, and group headings do not stick while scrolling.
 - The owner must give the focus handle focus when the menu opens, or the keys go nowhere.
+- The scrollbar needs the relative wrapper around the rows and the same `ScrollHandle` on both. Drop either and the bar does not show or does not follow the list.
 
 ## See also
 

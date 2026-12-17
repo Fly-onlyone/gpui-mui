@@ -16,7 +16,7 @@ The other dependency, GPUI Kinetic, supplies the motion engine. It uses the same
 
 Imported by 20 source files. Main users:
 
-- [[Autocomplete Module]] — imports `Anchor`, `App`, `Bounds`, `ElementId` and 18 more
+- [[Autocomplete Module]] — imports `Anchor`, `App`, `Bounds`, `ElementId` and 19 more
 - [[Base Module]] — imports `App`, `BoxShadow`, `ClickEvent`, `Div` and 16 more
 - [[Button Module]] — imports `App`, `BoxShadow`, `ClickEvent`, `ElementId` and 22 more
 - [[Checkbox Module]] — imports `App`, `ElementId`, `Hsla`, `InteractiveElement` and 11 more
@@ -52,6 +52,7 @@ None. The kit is a library from crates.io: it needs no sign-in, key or token, an
 - A host that serves its own icons must pass every other path to this crate's `Assets`, or the kit's components lose theirs.
 - GPUI types such as `Animation` and `Pixels` cross between GPUI Kit and GPUI Kinetic. A new version of one that moves to another GPUI makes the types of the two differ, and the build fails until both agree again.
 - The kit is declared as any 1.x, so a compatible release can reach users before the crate is tested against it. The weekly `latest-compatible` job builds against the newest allowed versions to catch that.
+- The scrollbars of [[Menu Module]] and [[Autocomplete Module]] come from the kit: `ScrollableElement::vertical_scrollbar` in `gpui_kit::component::scroll`, set on a relative wrapper div beside the scrolling rows and given the same `ScrollHandle` as the list. A change to that trait in the kit would break both lists at build time.
 
 ## See also
 
